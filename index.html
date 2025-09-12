@@ -1,455 +1,128 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <link rel="icon" type="image/png" href="/images/32p-NoAA-transparent.png">
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;700&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://yourdomain.com/">
-    <meta property="og:title" content="MemoryLeak Games">
-    <meta property="og:description" content="Playable satire for grown-up millennials with nostalgia and no time.">
-    <meta property="og:image" content="/images/socialtagthing.png">
-
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="MemoryLeak Games">
-    <meta name="twitter:description" content="Playable satire for grown-up millennials with nostalgia and no time.">
-    <meta name="twitter:image" content="/images/socialtagthing.png">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MemoryLeak Games</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
-
-<style>
-    body {
-        background-color: #C0C0C0;
-        font-family: 'IBM Plex Mono', 'Courier New', Courier, monospace;
-        color: #000;
-        transition: all 0.3s ease-in-out;
-    }
-
-    .navbar-retro {
-        background-color: #D4D0C8;
-        border-bottom: 2px solid #808080;
-        font-weight: bold;
-        font-family: 'Courier New', Courier, monospace;
-    }
-
-    .navbar-retro a {
-        color: #000;
-        text-decoration: none;
-        padding: 0.5rem 1rem;
-        display: inline-block;
-    }
-
-    .navbar-retro a:hover {
-        text-decoration: underline;
-    }
-
-    .logo-img {
-        height: 48px;
-        margin-right: 10px;
-    }
-
-    .win95-window {
-        background-color: #D4D0C8;
-        border: 2px solid #808080;
-        padding: 1rem;
-        box-shadow: 2px 2px #404040;
-        margin-bottom: 2rem;
-    }
-
-    .btn-retro {
-        background-color: #C0C0C0;
-        border: 2px outset #fff;
-        font-weight: bold;
-    }
-
-    .btn-retro:active {
-        border-style: inset;
-    }
-
-    .btn-retro:hover {
-    background-color: #A0A0A0; /* darker gray on hover */
-    border-color: #808080; /* slightly stronger border on hover */
-    color: #000; /* keep text black */
-    }
-
-    .dark-mode .btn-retro:hover {
-    background-color: #0F0; /* Bright green background on hover */
-    color: #000; /* Black text for contrast */
-    border-color: #0F0; /* Keep border neon green */
-    }
-
-
-    .title-bar {
-        background: navy;
-        color: white;
-        padding: 0.25rem 0.5rem;
-        font-weight: bold;
-    }
-
-    .title-bar span {
-        float: right;
-        cursor: pointer;
-    }
-
-    .dark-mode {
-        background-color: #000 !important;
-        color: #0F0 !important;
-        font-family: 'Share Tech Mono', monospace;
-        font-size: 1rem;
-    }
-
-    .dark-mode .win95-window {
-        background-color: #111 !important;
-        border-color: #0F0 !important;
-    }
-
-    .dark-mode .title-bar {
-        background: #0F0 !important;
-        color: #000 !important;
-        font-size: 1rem;
-    }
-
-    .dark-mode .btn-retro {
-        background-color: #222;
-        color: #0F0;
-        border-color: #0F0;
-    }
-
-    .dark-mode .navbar-retro {
-        background-color: #111 !important;
-        border-color: #0F0 !important;
-    }
-
-    .dark-mode .navbar-retro a {
-        color: #0F0;
-    }
-
-    .feature-image {
-        max-width: 100%;
-        height: auto;
-        border: 2px solid #808080;
-        margin-top: 1rem;
-        margin-bottom: 1rem;
-    }
-
-    .section-header {
-        margin-top: 2rem;
-    }
-
-    .dark-mode .modal-content {
-    background-color: #111 !important;
-    color: #0F0 !important;
-    border: 2px solid #0F0 !important;
-    }
-
-    .dark-mode .modal-header {
-        background-color: #0F0 !important;
-        color: #000 !important;
-        border-bottom: 2px solid #0F0 !important;
-    }
-
-    .dark-mode .modal-body {
-        color: #0F0 !important;
-    }
-
-    .dark-mode .modal-footer {
-        border-top: 2px solid #0F0 !important;
-    }
-
-    .modal-header,
-    .modal-footer {
-    border: none !important;
-    }
-
-    .modal-header {
-    padding: 0.25rem 0.5rem !important; /* smaller top-bottom padding */
-    min-height: 1.5rem !important; /* optional: limit total height */
-    font-size: 1rem; /* slightly smaller text if needed */
-    }
-
-    .close-button {
-    color: inherit !important; /* Match surrounding text */
-    text-decoration: none !important; /* No underline */
-    }
-
-    .title-bar span {
-    float: right;
-    }
-
-    .title-bar .close-button {
-    float: right;
-    }
-
-    .close-button:active {
-    transform: scale(0.9);
-    }
-
-    .navbar-retro .navbar-nav .nav-link {
-    color: #000 !important;
-    text-decoration: none !important;
-    font-weight: bold !important;
-    padding: 0.5rem 1rem;
-    }
-
-    .navbar-retro .navbar-nav .nav-link:hover {
-    text-decoration: underline !important;
-    }
-
-    .logo-container {
-    text-align: right;
-    }
-
-    .navbar-toggler {
-    border: none !important;
-    box-shadow: none !important;
-    background-color: transparent !important; /* optional: if you want *zero* background */
-    }
-
-
-
-    .dark-mode .navbar-retro .navbar-nav .nav-link {
-    color: #0F0 !important;
-    }
-
-    .dark-mode .navbar-toggler {
-    border: none !important;
-    }
-
-    .dark-mode .navbar-toggler-icon {
-    background-image: url("data:image/svg+xml;charset=utf8,%3Csvg viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath stroke='%230F0' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E") !important;
-    }
-
-    #crtModeSwitch {
-    cursor: pointer;
-    }   
-
-    .form-check-label {
-    font-weight: normal;
-    font-family: 'IBM Plex Mono', 'Courier New', Courier, monospace;
-    margin-left: 0.5rem;
-    }
-
-    .dark-mode .form-check-label {
-    color: #0F0 !important;
-    }
-
-    .form-check-input:checked {
-    background-color: #0F0;
-    border-color: #0F0;
-    }
-
-    .dark-mode .form-check-input {
-    background-color: #111;
-    border: 2px solid #0F0;
-    }
-
-    .dark-mode .form-check-input:checked {
-    background-color: #0F0;
-    border-color: #0F0;
-    }
-
-
+    <html lang="en">
+    <head>
+      <meta charset="UTF-8">
+      <meta property="og:type" content="website">
+      <meta property="og:url" content="https://memoryleakgames.com/">
+      <meta property="og:title" content="MemoryLeak Games">
+      <meta property="og:description" content="Playable satire for nostalgic millennials.">
+      <meta property="og:image" content="/images/socialtagthing.png">
     
-
-</style>
-</head>
-
-<body>
-
-    <nav class="navbar navbar-expand-md navbar-retro sticky-top p-2">
-        <div class="container-fluid">
-          
-          <!-- Logo on the left -->
-          <a class="navbar-brand d-flex align-items-center" href="#">
-            <img src="/images/1024p-transparent-notext.png" alt="MemoryLeak Games Logo" class="logo-img py-0">
-            <strong class="ms-2 d-none d-md-inline">MemoryLeak Games</strong>
-          </a>
+      <meta name="twitter:card" content="summary_large_image">
+      <meta name="twitter:title" content="MemoryLeak Games">
+      <meta name="twitter:description" content="Playable satire for nostalgic millennials.">
+      <meta name="twitter:image" content="/images/socialtagthing.png">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>MemoryLeak Games</title>
+      <link rel="icon" type="image/x-icon" href="/images/32p-NoAA-transparent.png">
+      <!-- Modern Fonts -->
+      <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
       
-          <!-- Hamburger toggler -->
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-          </button>
+      <link rel="stylesheet" href="/css/styles.css">  
       
-          <!-- Collapsible nav links -->
-          <div class="collapse navbar-collapse justify-content-end" id="navbarCollapse">
-            <ul class="navbar-nav">
-              <li class="nav-item"><a class="nav-link" href="#">Home</a></li>
-              <li class="nav-item"><a class="nav-link" href="#">Games</a></li>
-              <li class="nav-item"><a class="nav-link" href="#">About</a></li>
-            </ul>
-          </div>
-      
-        </div>
-      </nav>
-      
-      
-      <div class="container-fluid d-flex justify-content-end mt-2 pe-3">
-        <div class="d-flex align-items-center gap-2">
-          <label class="form-check-label mb-0" for="crtModeSwitch">Back in My Day Mode</label>
-          <div class="form-check form-switch m-0">
-            <input class="form-check-input" type="checkbox" id="crtModeSwitch" onclick="toggleDarkMode()">
-          </div>
-        </div>
-      </div>
       
 
-    <div class="container mt-5">
-        <div class="win95-window">
-            <div class="title-bar">MemoryLeak Games <button class="btn btn-link p-0 m-0 close-button" type="button">[X]</button></div>
-            <h1 class="mt-3">Playable satire for grown-up millennials with nostalgia and no time.</h1>
-            <p>We make short, weird, funny games that remind you of your childhood—and the fact that you now pay rent
-                and own ergonomic furniture.</p>
-            <ul>
-                <li>No grinding</li>
-                <li>No battle passes</li>
-                <li>No 11-year-olds destroying you online</li>
-            </ul>
-        </div>
+    </head>
 
-        <div class="win95-window">
-            <div class="title-bar">Click-o-Mania '98 Preview <button class="btn btn-link p-0 m-0 close-button" type="button">[X]</button></div>
-            <h2 class="section-header">Now Loading: <em>Click-o-Mania '98</em></h2>
-            <p>A totally legitimate puzzle game from 1998. Match tiles, dodge popups, and defy Clippy.</p>
-            <img src="https://via.placeholder.com/600x300?text=Click-o-Mania+Gameplay+Mockup" alt="Game Screenshot"
-                class="feature-image">
-            <div class="mb-3">
-                <button class="btn btn-retro">Watch Trailer</button>
-                <button class="btn btn-retro">In Development</button>
-                <button class="btn btn-retro">Get Updates</button>
+    <body>
+        <main>
+            <!-- NAV -->
+            <nav class="navbar navbar-expand-md navbar-retro sticky-top p-1">
+                <div class="container-fluid">
+                    <a class="navbar-brand d-flex align-items-center" href="/">
+                        <!-- <img src="/images/32p-NoAA-transparent.png" class="logo-img" alt="Logo"> -->
+                        <span class="ms-2 d-none d-md-inline brand-text">MemoryLeak Games</span>
+                    </a>
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <div class="collapse navbar-collapse justify-content-end" id="navMenu">
+                        <ul class="navbar-nav">
+                            <li class="nav-item"><a class="nav-link" href="#">Home</a></li>
+                            <li class="nav-item"><a class="nav-link" href="#">Games</a></li>
+                            <li class="nav-item"><a class="nav-link" href="#">About</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </nav>
+    
+            <!-- HERO -->
+            <div class="mb-5">
+                <div class="p-3 text-center hero-jumbo">
+                    <div class="container py-3">
+                        <img src="/images/1024p-transparent.png" class="logo-img" alt="Logo">
+                        <h1 class="text-body-emphasis">Playable Satire for Nostalgic Millennials</h1>
+                        <p>Funny, fast, and refreshingly free of ads or subscriptions.</p>
+                        <div class="store-links d-flex justify-content-center align-items-center">
+                            <a><img src="/images/appstore-badge.png" alt="App Store"></a>
+                            <a><img src="/images/playstore-badge.png" alt="Google Play"></a>
+                            <a><img src="/images/qr-code.png" alt="QR Code"></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+    
+            <!-- GAME CARDS -->
+            <div class="container mt-4">
+                <!-- Featured Game -->
+                <div class="game-card">
+                    <div class="title-bar">Click-o-Mania '98</div>
+                    <h2>Now Loading: <em>Click-o-Mania '98</em></h2>
+                    <p>A totally legitimate puzzle game from 1998. Match tiles, dodge popups, and defy Clippy.</p>
+                    <img src="https://via.placeholder.com/600x300" class="feature-image" alt="Gameplay">
+                    <div class="d-flex gap-2 justify-content-center mt-3">
+                        <button class="btn btn-retro">Watch Trailer</button>
+                        <button class="btn btn-retro">In Development</button>
+                        <button class="btn btn-retro">Get Updates</button>
+                    </div>
+                </div>
+                <!-- Upcoming Titles -->
+                <div class="game-card">
+                    <div class="title-bar">Coming Attractions</div>
+                    <h3>Coming Soon:</h3>
+                    <ul>
+                        <li><strong>Office Wars:</strong> A burnout-free twin-stick shooter with staplers and paperclips.
+                        </li>
+                        <li><strong>Throwback Attack:</strong> Hurl nostalgia across pixelated skylines.</li>
+                        <li><strong>Millennial Trail:</strong> Relive AIM-era adventures with whimsical choice-driven
+                            storytelling.</li>
+                    </ul>
+                </div>
+                <!-- Newsletter -->
+                <div class="game-card">
+                    <div class="title-bar">Stay Updated</div>
+                    <p>Join our newsletter for exclusive behind-the-scenes and early access.</p>
+                    <form class="row g-2 justify-content-center">
+                        <div class="col-auto"><input class="form-control" type="email" placeholder="you@example.com"></div>
+                        <div class="col-auto"><button class="btn btn-retro">Subscribe</button></div>
+                    </form>
+                </div>
+            </div>
+    
+        </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <div>© MemoryLeak Games</div>
+            <div class="footer-icons">
+                <a><img src="/images/instagram-placeholder.png" alt="Instagram"></a>
+                <a><img src="/images/youtube-placeholder.png" alt="YouTube"></a>
+            </div>
+            <div class="d-flex align-items-center">
+                <label for="crtSwitchFooter" class="me-2 mb-0">Back in My Day Mode</label>
+                <div class="form-check form-switch m-0">
+                    <input class="form-check-input" id="crtSwitchFooter" type="checkbox" onclick="toggleDarkMode()">
+                </div>
             </div>
         </div>
+    </footer>
+    
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="/js/scripts.js"></script>
+        
 
-        <div class="win95-window">
-            <div class="title-bar">Coming Attractions <button class="btn btn-link p-0 m-0 close-button" type="button">[X]</button></div>
-            <h3 class="section-header">Coming Soon:</h3>
-            <ul>
-                <li><strong>TypeQuest '98:</strong> Learn to type... worse.</li>
-                <li><strong>MallQuest DX:</strong> The food court is calling.</li>
-                <li><strong>Inbox Zero Hero:</strong> A burnout simulator with fake Slack alerts.</li>
-            </ul>
-        </div>
-
-        <div class="win95-window">
-            <div class="title-bar">Subscribe for Updates <button class="btn btn-link p-0 m-0 close-button" type="button">[X]</button></div>
-            <h4 class="section-header">Sign up for updates</h4>
-            <form class="row g-3">
-                <div class="col-md-8">
-                    <input type="email" class="form-control" placeholder="you@aol.com">
-                </div>
-                <div class="col-md-4">
-                    <button type="submit" class="btn btn-retro w-100">Subscribe</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-
-
-<!-- Normal Error Modal -->
-<div class="modal fade" id="errorModal" tabindex="-1" aria-labelledby="errorModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-      <div class="modal-content win95-window">
-        <div class="modal-header" style="background:red; color:white;">
-          <h5 class="modal-title" id="errorModalLabel">Error</h5>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-        </div>
-        <div class="modal-body d-flex align-items-center gap-2">
-          <div style="font-size:2rem;">⛔</div>
-          <p id="error-message" class="m-0">Runtime Error 0x800: Memory Leak Detected.</p>
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-retro w-100" data-bs-dismiss="modal">OK</button>
-        </div>
-      </div>
-    </div>
-  </div>
-  
-
-  
-  <!-- Mini BSOD Modal -->
-  <div class="modal fade" id="bsodModal" tabindex="-1" aria-labelledby="bsodModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-      <div class="modal-content" style="background-color:#001F3F; color:white; font-family:monospace;">
-        <div class="modal-header" style="border-bottom: 1px solid #0F0;">
-          <h5 class="modal-title" id="bsodModalLabel">System Error</h5>
-          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
-        </div>
-        <div class="modal-body">
-          <p id="bsod-message">:( Your PC ran into a problem and needs to restart...</p>
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-retro w-100" data-bs-dismiss="modal">OK</button>
-        </div>
-      </div>
-    </div>
-  </div>
-  
-  
-  
-
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>  
-
-    <script>
-        function toggleDarkMode() {
-            document.body.classList.toggle('dark-mode');
-        }
-    </script>
-
-    <script>
-        const fakeErrorMessages = [
-            "Runtime Error 0x800: Memory Leak Detected.",
-            "Warning: Nostalgia Level Critical.",
-            "Illegal Operation: User Humor Capacity Exceeded.",
-            "Fatal Exception: Too Much Fun Exception (0xDEADDEAD)",
-            "Error 404: Productivity Not Found.",
-            "Blue Screen: Please Insert More Quarters.",
-            "Alert: System Resources = 2%",
-        ];
-
-        const fakeBSODMessages = [
-            ":( Your PC ran into a problem and needs to restart.",
-            ":( Critical memory leak detected.",
-            ":( Unexpected nostalgia overflow exception.",
-            ":( System Error: You are old now.",
-        ];
-
-        document.querySelectorAll('.close-button').forEach(button => {
-            button.addEventListener('click', function(event) {
-                event.stopPropagation();
-                const roll = Math.random(); // 0 to 1
-                if (roll < 0.75) {
-                    openBootstrapModal('errorModal', 'error-message', fakeErrorMessages);
-                } else {
-                    openBootstrapModal('bsodModal', 'bsod-message', fakeBSODMessages);
-                }
-            });
-        });
-
-        function openBootstrapModal(modalId, messageId, messageList) {
-            const modalElement = document.getElementById(modalId);
-            const messageElement = document.getElementById(messageId);
-            messageElement.innerText = messageList[Math.floor(Math.random() * messageList.length)];
-
-            const modal = new bootstrap.Modal(modalElement);
-            modal.show();
-        }
-
-
-        function closeModal(wrapperId) {
-        const wrapper = document.getElementById(wrapperId);
-        if (wrapper) {
-            wrapper.style.display = 'none';
-        }
-        }
-
-    </script>
-
-
-
-
-  
-</body>
-
+    </body>
 </html>
+    
