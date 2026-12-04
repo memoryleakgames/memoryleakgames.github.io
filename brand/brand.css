@@ -1,0 +1,74 @@
+/* MemoryLeak Games brand kit: https://memoryleakgames.com/brand/
+   Link it from any page:  <link rel="stylesheet" href="https://memoryleakgames.com/brand/brand.css">
+   Look: clean modern blocky. Square corners, 3px black outlines, hard drop shadows, Rubik type.
+   The studio frame uses the neutrals + slime; each game picks its own accent from the list below. */
+@import url("https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap");
+
+:root {
+  /* Studio frame */
+  --ml-paper: #FAF7F0;      /* page background */
+  --ml-beige: #EFE7D3;      /* bars, panels */
+  --ml-slate: #4C5966;      /* hero bands, dark sections */
+  --ml-slate-dark: #2C343D; /* deepest slate, footers */
+  --ml-ink: #1E2328;        /* body text */
+  --ml-ink-soft: #4A4F55;   /* secondary text */
+  --ml-outline: #000000;    /* borders and shadows */
+  --ml-slime: #22AA3A;      /* studio accent (use black text on it) */
+  --ml-slime-dark: #1D6831; /* slime text on light backgrounds */
+
+  /* Colours inside the logo art (for pixel art, not UI) */
+  --ml-crt-beige: #D9CAA9;
+  --ml-crt-highlight: #EFE3C2;
+  --ml-crt-shadow: #8C8470;
+  --ml-screen: #204436;
+  --ml-phosphor: #17E821;
+
+  /* Game accents: each game picks one or two */
+  --ml-sunny: #FFC845;
+  --ml-sky: #3DA5F4;
+  --ml-coral: #FF6B57;
+  --ml-grape: #7A5CFF;
+  --ml-glow: #80FF84;
+
+  /* Shape */
+  --ml-border: 3px solid var(--ml-outline);
+  --ml-shadow: 5px 5px 0 var(--ml-outline);
+  --ml-shadow-sm: 3px 3px 0 var(--ml-outline);
+
+  /* Type */
+  --ml-font: "Rubik", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+/* Pixel art always scales in whole steps with no smoothing. */
+.ml-pixel { image-rendering: pixelated; }
+
+/* Button: blocky, pushes down on press. Set --accent to recolour. */
+.ml-btn {
+  --accent: var(--ml-slime);
+  display: inline-flex; align-items: center; justify-content: center; gap: .5em;
+  min-height: 44px; padding: .55em 1.1em;
+  font: 700 1rem/1.1 var(--ml-font); color: #000; text-decoration: none;
+  background: var(--accent); border: var(--ml-border); border-radius: 0;
+  box-shadow: var(--ml-shadow-sm); cursor: pointer;
+  transition: transform .08s, box-shadow .08s;
+}
+.ml-btn:hover { filter: brightness(1.08); }
+.ml-btn:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--ml-outline); }
+.ml-btn:focus-visible { outline: 3px solid var(--ml-sky); outline-offset: 3px; }
+
+/* Card: white box, black outline, hard shadow. */
+.ml-card {
+  background: #fff; color: var(--ml-ink);
+  border: var(--ml-border); box-shadow: var(--ml-shadow); border-radius: 0;
+}
+
+/* Small label, e.g. "Coming soon". */
+.ml-tag {
+  display: inline-block; padding: .2em .6em;
+  font: 700 .8rem/1.3 var(--ml-font); color: #000;
+  background: var(--ml-beige); border: 2px solid var(--ml-outline);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ml-btn { transition: none; }
+}

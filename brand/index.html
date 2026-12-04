@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Brand Kit · MemoryLeak Games</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 64x64">
+  <link rel="stylesheet" href="/brand/brand.css">
+  <style>
+    * { box-sizing: border-box; min-width: 0; }
+    body { margin: 0; background: var(--ml-paper); color: var(--ml-ink); font: 400 16px/1.55 var(--ml-font); overflow-x: clip; }
+    main { max-width: 1100px; margin: 0 auto; padding: 24px max(5vw, 16px) 64px; }
+    h1 { font-size: clamp(32px, 4.4vw, 48px); font-weight: 800; line-height: 1.05; margin: 18px 0 10px; }
+    h2 { font-size: 26px; font-weight: 800; margin: 44px 0 6px; }
+    p { max-width: 70ch; }
+    code, pre { font-family: ui-monospace, Consolas, monospace; font-size: 14px; }
+    pre { background: #fff; border: var(--ml-border); padding: 14px; overflow-x: auto; }
+    .row { display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-end; }
+    .tile { padding: 14px; border: var(--ml-border); background: #fff; }
+    .tile.slate { background: var(--ml-slate); } .tile.dark { background: var(--ml-slate-dark); }
+    .tile figcaption { font-size: 13px; margin-top: 6px; }
+    .slate figcaption, .dark figcaption { color: #E3DDCC; }
+    figure { margin: 0; }
+    .px { image-rendering: pixelated; }
+    .sw { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+    .sw div { border: var(--ml-border); padding: 52px 10px 10px; font-size: 13px; line-height: 1.35; background: var(--c); color: #111; }
+    .sw div b { display: block; font-size: 14px; }
+    .sw .dk { color: #F3EEE2; }
+    .type .big { font-size: 44px; font-weight: 800; line-height: 1.05; }
+    .rules li { margin: 6px 0; max-width: 70ch; }
+    a { color: var(--ml-slime-dark); }
+  </style>
+</head>
+<body>
+  <script src="/brand/arcade-bar.js"></script>
+  <main>
+    <h1>MemoryLeak Games brand kit</h1>
+    <p>The logo, colours, type and the shared "back to the arcade" bar. Games link to these files but otherwise stand alone. The look is <b>clean modern blocky</b>: square corners, 3 px black outlines, hard drop shadows, bright flat colour. The pixel art supplies the retro feel, so the UI can stay crisp.</p>
+
+    <h2>Logo</h2>
+    <p>The full CRT-and-slime illustration is the main logo. Never redraw it, recolour it or add effects to it. The version with no text on the screen is for use when the name is set right beside it.</p>
+    <div class="row">
+      <figure class="tile slate"><img src="logo/logo.png" width="220" height="220" alt="Main logo"><figcaption><a href="logo/logo.png" style="color:inherit">logo/logo.png</a> · 1024 px, transparent</figcaption></figure>
+      <figure class="tile"><img src="logo/logo-notext.png" width="220" height="220" alt="Logo with a blank screen"><figcaption><a href="logo/logo-notext.png">logo/logo-notext.png</a> · no text</figcaption></figure>
+    </div>
+
+    <h2>Icons</h2>
+    <p>Small sizes use a hand-pixelled monitor with green speckles and the leak, with no text, because text can't be read at these sizes. Only scale them in whole steps (2×, 3×…) with <code>image-rendering: pixelated</code>. Never shrink the 1024 px logo to make an icon.</p>
+    <div class="row">
+      <figure class="tile"><img class="px" src="icons/icon-16.png" width="16" height="16" alt=""><figcaption>icon-16</figcaption></figure>
+      <figure class="tile"><img class="px" src="icons/icon-32.png" width="32" height="32" alt=""><figcaption>icon-32</figcaption></figure>
+      <figure class="tile"><img class="px" src="icons/icon-64.png" width="64" height="64" alt=""><figcaption>icon-64</figcaption></figure>
+      <figure class="tile"><img class="px" src="icons/icon-128.png" width="128" height="128" alt=""><figcaption>icon-128 (also 256)</figcaption></figure>
+      <figure class="tile slate"><img class="px" src="icons/icon-192.png" width="96" height="96" alt=""><figcaption>icon-180 / 192 / 512 on slate, for home screens</figcaption></figure>
+    </div>
+    <p><code>icons/favicon.ico</code> holds the 16, 32 and 64 px icons. A copy also sits at <code>/favicon.ico</code>.</p>
+
+    <h2>Colour</h2>
+    <p>The studio frame uses neutrals plus slime green. <b>Each game picks one or two accents</b> and can add its own palette inside the game. Put black text on slime and on every accent; for slime-coloured text on a light background, use slime-dark.</p>
+    <div class="sw">
+      <div style="--c:#FAF7F0"><b>Paper</b>#FAF7F0<br>--ml-paper</div>
+      <div style="--c:#EFE7D3"><b>Beige</b>#EFE7D3<br>--ml-beige</div>
+      <div class="dk" style="--c:#4C5966"><b>Slate</b>#4C5966<br>--ml-slate</div>
+      <div class="dk" style="--c:#2C343D"><b>Slate dark</b>#2C343D<br>--ml-slate-dark</div>
+      <div class="dk" style="--c:#1E2328"><b>Ink</b>#1E2328<br>--ml-ink</div>
+      <div class="dk" style="--c:#000"><b>Outline</b>#000000<br>--ml-outline</div>
+      <div style="--c:#22AA3A"><b>Slime</b>#22AA3A<br>--ml-slime</div>
+      <div class="dk" style="--c:#1D6831"><b>Slime dark</b>#1D6831<br>--ml-slime-dark</div>
+    </div>
+    <p style="margin-top:18px"><b>Game accents</b></p>
+    <div class="sw">
+      <div style="--c:#FFC845"><b>Sunny</b>#FFC845<br>--ml-sunny</div>
+      <div style="--c:#3DA5F4"><b>Sky</b>#3DA5F4<br>--ml-sky</div>
+      <div style="--c:#FF6B57"><b>Coral</b>#FF6B57<br>--ml-coral</div>
+      <div class="dk" style="--c:#7A5CFF"><b>Grape</b>#7A5CFF<br>--ml-grape</div>
+      <div style="--c:#80FF84"><b>Glow</b>#80FF84<br>--ml-glow</div>
+    </div>
+
+    <h2>Type</h2>
+    <div class="tile type">
+      <div class="big">Rubik 800 for headings</div>
+      <p style="margin:8px 0 0">Rubik 400 and 500 for body text and buttons (700). It's a free Google Font with slightly rounded corners, so it reads as friendly next to the chunky pixel art. Use sentence case and no monospace "terminal" text in the UI. Pixel lettering belongs only inside game art.</p>
+    </div>
+
+    <h2>Buttons, cards, tags</h2>
+    <div class="row">
+      <a class="ml-btn" href="#">Play now &#9654;</a>
+      <a class="ml-btn" style="--accent:var(--ml-sunny)" href="#">Sunny button</a>
+      <a class="ml-btn" style="--accent:var(--ml-sky)" href="#">Sky button</a>
+      <span class="ml-tag">Coming soon</span>
+    </div>
+    <div class="ml-card" style="padding:16px;margin-top:18px;max-width:360px"><b>.ml-card</b>: white box, 3 px outline, 5 px hard shadow.</div>
+
+    <h2>Use it in a game</h2>
+    <p>Add the shared stylesheet if the game's menus should use these tokens and components:</p>
+    <pre>&lt;link rel="stylesheet" href="https://memoryleakgames.com/brand/brand.css"&gt;</pre>
+    <p>Add the <b>back-to-the-arcade bar</b> (the one at the top of this page) just before <code>&lt;/body&gt;</code>. It brings its own styles and icon:</p>
+    <pre>&lt;script src="https://memoryleakgames.com/brand/arcade-bar.js" defer&gt;&lt;/script&gt;</pre>
+    <p>For full-screen canvas games, use a small floating corner button instead of the strip:</p>
+    <pre>&lt;script src="https://memoryleakgames.com/brand/arcade-bar.js" data-mode="corner" data-corner="top-left" defer&gt;&lt;/script&gt;</pre>
+    <p>Favicons for a game:</p>
+    <pre>&lt;link rel="icon" href="https://memoryleakgames.com/favicon.ico" sizes="16x16 32x32 64x64"&gt;
+&lt;link rel="apple-touch-icon" href="https://memoryleakgames.com/brand/icons/icon-180.png"&gt;</pre>
+    <p>A game can use its own icon instead (Block Lobbers does). If it does, keep it pixel art with a 3 px black outline.</p>
+
+    <h2>Rules of thumb</h2>
+    <ul class="rules">
+      <li>Pixel art is drawn on a grid of about 32 px per sprite and scaled in whole steps, never smoothed.</li>
+      <li>Square corners. No gradients on UI, no soft blurry shadows; use the hard black offset instead.</li>
+      <li>Retro means beige boxes, CRTs and floppy disks, not dingy. Green-on-black is the logo's thing, not every game's.</li>
+      <li>Tone: dry, affectionate millennial satire. Make fun of the situation, never the player.</li>
+    </ul>
+  </main>
+</body>
+</html>
