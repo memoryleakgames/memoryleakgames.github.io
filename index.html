@@ -154,21 +154,24 @@
     const C = { k: "#000", w: "#fff", b: "#EFE7D3", s: "#4C5966", g: "#22AA3A", l: "#80FF84", y: "#FFC845",
                 c: "#FF6B57", u: "#3DA5F4", p: "#7A5CFF", n: "#8B5A2B", t: "#008080", d: "#1D6831" };
     const games = [
-      { name: "Inbox Zero Hero", tag: "Up next", accent: "var(--ml-coral)",
-        text: "Swipe your way to an empty inbox before the reply-all chains bury you.",
+      { name: "Which Kitchen Appliance Are You?", tag: "Up next", accent: "var(--ml-grape)",
+        text: "Ten questions. One appliance. No take-backs.",
+        art: ["..........","..nn.nn...","..nn.nn...",".kkkkkkkk.",".kwwwwwwk.",".kwwwwwwkk",".kwwwwwwk.",".kwwwwwwk.",".kkkkkkkk.","..k....k.."] },
+      { name: "MemoryLeak Daily", tag: "Planned", accent: "var(--ml-sunny)",
+        text: "A new puzzle every day. Keep the streak, share the score.",
+        art: ["..k...k...",".kkkkkkkk.",".kcccccck.",".kkkkkkkk.",".kwwwwwwk.",".kwwkkwwk.",".kwwwkwwk.",".kwwwkwwk.",".kwwkkkwk.",".kkkkkkkk."] },
+      { name: "Inbox Zero Hero", tag: "Planned", accent: "var(--ml-coral)",
+        text: "Swipe your way to zero. Reply-all is coming.",
         art: ["..........","kkkkkkkkkk","kwwwwwwwwk","kkwwwwwwkk","kwkwwwwkwk","kwwkkkkwwk","kwwwwwwwwk","kkkkkkkkkk","........cc","........cc"] },
       { name: "Password Must Contain", tag: "Planned", accent: "var(--ml-sky)",
-        text: "Make a password that follows every rule. There are a lot of rules.",
+        text: "Must contain a vegetable. And a lot of other things.",
         art: ["..........","...kkkk...","..k....k..","..k....k..",".kkkkkkkk.",".kyyyyyyk.",".kyykkyyk.",".kyykkyyk.",".kyyyyyyk.",".kkkkkkkk."] },
+      { name: "What Year Is This Room?", tag: "Planned", accent: "var(--ml-glow)",
+        text: "One room, one year. How close can you get?",
+        art: ["....kk....","...kssk...","...kcck...","..kcyyck..","..kcccck..","..kcyyck..","..kcccck..","...kcck...","..kssssk..",".kkkkkkkk."] },
       { name: "Crushing Debt", tag: "Planned", accent: "var(--ml-grape)",
-        text: "Bounce your way through loans, cards and pay-in-four before the wall of debt comes down on you.",
-        art: ["ccc.yyy.ww","ccc.yyy.ww","..........","ww.ccc.yyy","ww.ccc.yyy","..........","..........","......k...","..........","...kkkk..."] },
-      { name: "Houseplant Havoc", tag: "Later", accent: "var(--ml-glow)",
-        text: "Keep an apartment full of dramatic houseplants alive. They all want something different.",
-        art: ["....gg....","...gllg.g.",".g..gg.glg","glg.gg..g.",".g..gg.g..","..g.gggg..","...ggg....",".kkkkkkkk.","..knnnnk..","..kkkkkk.."] },
-      { name: "Millennial Trail", tag: "Someday", accent: "var(--ml-sunny)",
-        text: "The long one: a choice-driven road trip through AIM away messages, flip phones and first jobs.",
-        art: ["..bbbbbb..",".bbnbbnbb.",".bbnbbnbb.",".bbbbbbbb.","nnnnnnnnnn","nnnnnnnnnn",".kkk..kkk.",".knk..knk.",".kkk..kkk.","gggggggggg"] }
+        text: "Like the brick game, except the wall is your loans.",
+        art: ["ccc.yyy.ww","ccc.yyy.ww","..........","ww.ccc.yyy","ww.ccc.yyy","..........","..........","......k...","..........","...kkkk..."] }
     ];
     const sprite = rows => {
       let r = "";
