@@ -30,14 +30,59 @@ a { color: var(--ml-slime-dark); }
 /* Hero */
 .hero {
   display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); align-items: center; gap: clamp(20px, 4vw, 56px);
-  padding: clamp(32px, 5vw, 72px) max(5vw, 16px); background: var(--ml-slate); color: #F3EEE2;
+  padding: clamp(40px, 5vw, 72px) max(5vw, 16px); color: #F3EEE2;
+  /* A design-tool canvas: dot grid on deep slate. */
+  background-color: var(--ml-slate-dark);
+  background-image: radial-gradient(circle, rgba(255, 255, 255, .16) 1.4px, transparent 1.6px);
+  background-size: 24px 24px;
   border-bottom: var(--ml-border);
+  position: relative; overflow: hidden;
 }
+/* Drifting game pieces (js/hero-bg.js), behind the text and logo. */
+.hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; image-rendering: pixelated; }
+.hero-text, .hero-logo { position: relative; z-index: 1; }
 .hero-text { max-width: 620px; justify-self: end; }
+.hero-buttons { display: flex; flex-wrap: wrap; gap: 14px 16px; }
 .hero h1 { font-size: clamp(36px, 5.2vw, 60px); font-weight: 800; margin-bottom: 18px; }
 .hero p { font-size: clamp(17px, 1.6vw, 20px); margin: 0 0 26px; max-width: 46ch; color: #E3DDCC; }
 .hero-cta { font-size: 18px; padding: .7em 1.3em; }
-.hero-logo { width: 100%; max-width: 440px; justify-self: start; filter: drop-shadow(0 10px 0 rgba(0,0,0,.18)); }
+.hero-logo { width: 100%; max-width: 440px; justify-self: start; }
+.hero-logo img { width: 100%; filter: drop-shadow(0 10px 0 rgba(0,0,0,.18)); }
+
+/* The logo is "selected": frame, handles, size label. */
+.sel { position: absolute; inset: -14px; border: 2px solid var(--ml-sky); pointer-events: none; }
+.sel i { position: absolute; width: 10px; height: 10px; background: #fff; border: 2px solid var(--ml-sky); }
+.sel i:nth-of-type(1) { left: -6px; top: -6px; }
+.sel i:nth-of-type(2) { right: -6px; top: -6px; }
+.sel i:nth-of-type(3) { left: -6px; bottom: -6px; }
+.sel i:nth-of-type(4) { right: -6px; bottom: -6px; }
+.sel-label { position: absolute; left: -2px; top: -30px; padding: 2px 8px; background: var(--ml-sky); color: #000; font: 500 12px/1.5 var(--ml-font); white-space: nowrap; }
+
+/* The client's comment pops up now and then (hero-bg.js changes the words each time). */
+.pin {
+  position: absolute; right: -6%; top: 6%; max-width: 180px; padding: 8px 10px;
+  background: var(--ml-sunny); color: #000; border: var(--ml-border); box-shadow: 4px 4px 0 #000;
+  font: 500 13px/1.3 var(--ml-font); pointer-events: none;
+  animation: pin 9s steps(1) infinite;
+}
+.pin b { display: block; font-weight: 800; }
+@keyframes pin { 0%, 35% { visibility: hidden; } 36%, 100% { visibility: visible; } }
+
+/* Other people in the file. Never clickable, so they can't get in the way of the buttons. */
+.cursors { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+.cur { position: absolute; display: flex; align-items: flex-start; gap: 2px; }
+.cur b { margin-top: 18px; padding: 2px 8px; font: 700 12px/1.5 var(--ml-font); color: #000; border: 2px solid #000; white-space: nowrap; }
+.cur.c1 { color: var(--ml-sunny); left: 84%; top: 22%; animation: c1 9s ease-in-out infinite; }
+.cur.c2 { color: var(--ml-coral); left: 30%; top: 30%; animation: c2 14s ease-in-out infinite; }
+.cur.c3 { color: var(--ml-glow); left: 64%; top: 86%; animation: c3 17s ease-in-out infinite; }
+.cur.c1 b { background: var(--ml-sunny); }
+.cur.c2 b { background: var(--ml-coral); }
+.cur.c3 b { background: var(--ml-glow); }
+/* The client heads for the logo just before the comment appears; the manager hovers over your copy;
+   Mum is mostly lost. */
+@keyframes c1 { 0% { left: 46%; top: 92%; } 32% { left: 84%; top: 20%; } 70% { left: 85%; top: 22%; } 100% { left: 46%; top: 92%; } }
+@keyframes c2 { 0% { left: 6%; top: 14%; } 35% { left: 34%; top: 46%; } 65% { left: 22%; top: 24%; } 100% { left: 6%; top: 14%; } }
+@keyframes c3 { 0% { left: 60%; top: 90%; } 25% { left: 94%; top: 70%; } 50% { left: 66%; top: 60%; } 75% { left: 92%; top: 92%; } 100% { left: 60%; top: 90%; } }
 
 /* Sections */
 .band { padding: clamp(36px, 5vw, 72px) max(5vw, 16px); max-width: 1240px; margin: 0 auto; }
@@ -79,7 +124,12 @@ a { color: var(--ml-slime-dark); }
 @media (max-width: 760px) {
   .hero { grid-template-columns: 1fr; text-align: left; }
   .hero-text { justify-self: start; order: 2; }
-  .hero-logo { order: 1; max-width: 240px; justify-self: center; }
+  .hero-logo { order: 1; max-width: 240px; justify-self: center; margin-top: 16px; }
+  .pin { right: auto; left: 62%; top: 52%; max-width: 150px; font-size: 12px; }
+  .cur.c2 { display: none; }
+  @keyframes c1 { 0% { left: 10%; top: 60%; } 32% { left: 68%; top: 26%; } 70% { left: 69%; top: 27%; } 100% { left: 10%; top: 60%; } }
+  .cur.c3 { left: 8%; top: 30%; }
+  @keyframes c3 { 0% { left: 6%; top: 40%; } 50% { left: 10%; top: 12%; } 100% { left: 6%; top: 40%; } }
   .feature { grid-template-columns: 1fr; }
   .feature .shot { border-right: 0; border-bottom: var(--ml-border); }
   .about-inner { grid-template-columns: 1fr; }
@@ -92,4 +142,8 @@ a { color: var(--ml-slime-dark); }
   .top nav a { padding: 10px 8px; }
   .game .art { padding: 14px; }
   .game .art svg { width: 72px; height: 72px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pin, .cur { animation: none; }
 }
