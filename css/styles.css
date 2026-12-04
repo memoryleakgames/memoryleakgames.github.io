@@ -84,7 +84,7 @@ a { color: var(--ml-slime-dark); }
   .about-inner { grid-template-columns: 1fr; }
   .about-inner img { width: 64px; height: 64px; }
 }
-@media (max-width: 480px) {
+@media (max-width: 600px) {
   .top { flex-wrap: nowrap; gap: 8px; }
   .brand { font-size: 18px; }
   .brand small, .top nav .wide { display: none; }
