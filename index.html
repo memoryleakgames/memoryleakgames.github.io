@@ -54,7 +54,7 @@
         <div class="hero-buttons">
           <a class="ml-btn hero-cta" href="#games">Play the games &#9660;</a>
           <!-- Points at the newest game; change it when the next one launches. -->
-          <a class="ml-btn hero-cta" style="--accent: var(--ml-beige)" href="/daily/then-vs-now/">New: MemoryLeak Daily &#9654;</a>
+          <a class="ml-btn hero-cta" style="--accent: var(--ml-beige)" href="/inbox-zero-hero/">New: Inbox Zero Hero &#9654;</a>
         </div>
       </div>
       <div class="hero-logo">
@@ -143,7 +143,7 @@
           <img src="/images/daily.png" width="1200" height="675" alt="" loading="lazy">
         </a>
         <div class="feature-text">
-          <span class="ml-tag live">New · free · a new puzzle every day</span>
+          <span class="ml-tag live">Free · a new puzzle every day</span>
           <h3>MemoryLeak Daily: Then vs Now</h3>
           <p>Five prices from back then, and what they'd cost now if they'd only kept up with inflation. Did they really go up more, or less? Keep the streak, share the score.</p>
           <ul class="facts">
@@ -152,6 +152,22 @@
             <li>Made for phones too: tap to guess</li>
           </ul>
           <a class="ml-btn" style="--accent: var(--ml-sunny)" href="/daily/then-vs-now/">Play today's puzzle &#9654;</a>
+        </div>
+      </article>
+      <article class="ml-card feature" style="--accent: var(--ml-coral)">
+        <a class="shot" href="/inbox-zero-hero/" tabindex="-1" aria-hidden="true">
+          <img src="/images/inbox-zero-hero.png" width="1200" height="675" alt="" loading="lazy">
+        </a>
+        <div class="feature-text">
+          <span class="ml-tag live">New · free · plays in your browser</span>
+          <h3>Inbox Zero Hero</h3>
+          <p>A workweek of email in a beige mail program, one message at a time. Reply, archive or snooze. The boss always gets a reply. Never reply-all. Hit 99 unread and you burn out.</p>
+          <ul class="facts">
+            <li>About five minutes, Monday to Friday</li>
+            <li>A new rule every morning, and a job title on Friday</li>
+            <li>Made for phones too: swipe to sort</li>
+          </ul>
+          <a class="ml-btn" style="--accent: var(--ml-coral)" href="/inbox-zero-hero/">Start Monday &#9654;</a>
         </div>
       </article>
     </section>
@@ -186,10 +202,7 @@
     const C = { k: "#000", w: "#fff", b: "#EFE7D3", s: "#4C5966", g: "#22AA3A", l: "#80FF84", y: "#FFC845",
                 c: "#FF6B57", u: "#3DA5F4", p: "#7A5CFF", n: "#8B5A2B", t: "#008080", d: "#1D6831" };
     const games = [
-      { name: "Inbox Zero Hero", tag: "Up next", accent: "var(--ml-coral)",
-        text: "Swipe your way to zero. Reply-all is coming.",
-        art: ["..........","kkkkkkkkkk","kwwwwwwwwk","kkwwwwwwkk","kwkwwwwkwk","kwwkkkkwwk","kwwwwwwwwk","kkkkkkkkkk","........cc","........cc"] },
-      { name: "Password Must Contain", tag: "Planned", accent: "var(--ml-sky)",
+      { name: "Password Must Contain", tag: "Up next", accent: "var(--ml-sky)",
         text: "Must contain a vegetable. And a lot of other things.",
         art: ["..........","...kkkk...","..k....k..","..k....k..",".kkkkkkkk.",".kyyyyyyk.",".kyykkyyk.",".kyykkyyk.",".kyyyyyyk.",".kkkkkkkk."] },
       { name: "What Year Is This Room?", tag: "Planned", accent: "var(--ml-glow)",
