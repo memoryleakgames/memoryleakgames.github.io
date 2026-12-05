@@ -54,7 +54,7 @@
         <div class="hero-buttons">
           <a class="ml-btn hero-cta" href="#games">Play the games &#9660;</a>
           <!-- Points at the newest game; change it when the next one launches. -->
-          <a class="ml-btn hero-cta" style="--accent: var(--ml-beige)" href="/subscription-snake/">New: Subscription Snake &#9654;</a>
+          <a class="ml-btn hero-cta" style="--accent: var(--ml-beige)" href="/kitchen-appliance-quiz/">New: Which Kitchen Appliance Are You? &#9654;</a>
         </div>
       </div>
       <div class="hero-logo">
@@ -111,7 +111,7 @@
           <img src="/images/subscription-snake.png" width="1200" height="675" alt="" loading="lazy">
         </a>
         <div class="feature-text">
-          <span class="ml-tag live">New · free · plays in your browser</span>
+          <span class="ml-tag live">Free · plays in your browser</span>
           <h3>Subscription Snake</h3>
           <p>The snake game from your old phone, except every snack is a subscription. Every one makes you longer. Cancelling is the hard part.</p>
           <ul class="facts">
@@ -120,6 +120,22 @@
             <li>Play on a phone held sideways or upright</li>
           </ul>
           <a class="ml-btn" style="--accent: var(--ml-glow)" href="/subscription-snake/">Play Subscription Snake &#9654;</a>
+        </div>
+      </article>
+      <article class="ml-card feature" style="--accent: var(--ml-grape)">
+        <a class="shot" href="/kitchen-appliance-quiz/" tabindex="-1" aria-hidden="true">
+          <img src="/images/kitchen-appliance-quiz.png" width="1200" height="675" alt="" loading="lazy">
+        </a>
+        <div class="feature-text">
+          <span class="ml-tag live">New · free · plays in your browser</span>
+          <h3>Which Kitchen Appliance Are You?</h3>
+          <p>A very scientific personality quiz from a 2011 quiz site that never existed. Ten questions. One appliance. No take-backs.</p>
+          <ul class="facts">
+            <li>About 2 minutes, then a result card to share</li>
+            <li>12 appliances, 1 bread maker that peaked in 2003</li>
+            <li>Made for phones too: tap to answer</li>
+          </ul>
+          <a class="ml-btn" style="--accent: var(--ml-grape)" href="/kitchen-appliance-quiz/">Take the quiz &#9654;</a>
         </div>
       </article>
     </section>
@@ -154,10 +170,7 @@
     const C = { k: "#000", w: "#fff", b: "#EFE7D3", s: "#4C5966", g: "#22AA3A", l: "#80FF84", y: "#FFC845",
                 c: "#FF6B57", u: "#3DA5F4", p: "#7A5CFF", n: "#8B5A2B", t: "#008080", d: "#1D6831" };
     const games = [
-      { name: "Which Kitchen Appliance Are You?", tag: "Up next", accent: "var(--ml-grape)",
-        text: "Ten questions. One appliance. No take-backs.",
-        art: ["..........","..nn.nn...","..nn.nn...",".kkkkkkkk.",".kwwwwwwk.",".kwwwwwwkk",".kwwwwwwk.",".kwwwwwwk.",".kkkkkkkk.","..k....k.."] },
-      { name: "MemoryLeak Daily", tag: "Planned", accent: "var(--ml-sunny)",
+      { name: "MemoryLeak Daily", tag: "Up next", accent: "var(--ml-sunny)",
         text: "A new puzzle every day. Keep the streak, share the score.",
         art: ["..k...k...",".kkkkkkkk.",".kcccccck.",".kkkkkkkk.",".kwwwwwwk.",".kwwkkwwk.",".kwwwkwwk.",".kwwwkwwk.",".kwwkkkwk.",".kkkkkkkk."] },
       { name: "Inbox Zero Hero", tag: "Planned", accent: "var(--ml-coral)",
