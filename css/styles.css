@@ -96,6 +96,12 @@ a { color: var(--ml-slime-dark); }
 .feature-text h3 { font-size: clamp(30px, 3.4vw, 42px); }
 .feature-text p { margin: 0; }
 .feature + .feature { margin-top: 32px; }
+/* The newest game gets the wide spotlight; the rest sit two to a row, picture on top. */
+.games-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; margin-top: 32px; }
+.games-grid .feature { margin: 0; grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+.games-grid .feature .shot { border-right: 0; border-bottom: var(--ml-border); aspect-ratio: 16 / 9; }
+.games-grid .feature-text h3 { font-size: clamp(24px, 2.4vw, 30px); }
+.games-grid .feature-text .ml-btn { margin-top: auto; }
 .ml-tag.live { background: var(--ml-sunny); }
 .facts { margin: 0 0 8px; padding-left: 1.2em; color: var(--ml-ink-soft); }
 .facts li { margin: 2px 0; }
@@ -132,6 +138,7 @@ a { color: var(--ml-slime-dark); }
   @keyframes c3 { 0% { left: 6%; top: 40%; } 50% { left: 10%; top: 12%; } 100% { left: 6%; top: 40%; } }
   .feature { grid-template-columns: 1fr; }
   .feature .shot { border-right: 0; border-bottom: var(--ml-border); }
+  .games-grid { grid-template-columns: 1fr; }
   .about-inner { grid-template-columns: 1fr; }
   .about-inner img { width: 64px; height: 64px; }
 }
