@@ -54,7 +54,7 @@
         <div class="hero-buttons">
           <a class="ml-btn hero-cta" href="#games">Play the games &#9660;</a>
           <!-- Points at the newest game; change it when the next one launches. -->
-          <a class="ml-btn hero-cta" style="--accent: var(--ml-beige)" href="/cheat-day/">New: Cheat Day &#9654;</a>
+          <a class="ml-btn hero-cta" style="--accent: var(--ml-beige)" href="/self-care-speedrun/">New: Self-Care Speedrun &#9654;</a>
         </div>
       </div>
       <div class="hero-logo">
@@ -74,23 +74,39 @@
 
     <section class="band" id="games" aria-labelledby="games-h">
       <h2 id="games-h">Play now</h2>
-      <article class="ml-card feature spotlight" style="--accent: var(--ml-sky)">
-        <a class="shot" href="/cheat-day/" tabindex="-1" aria-hidden="true">
-          <img src="/images/cheat-day.png" width="1200" height="675" alt="" loading="lazy">
+      <article class="ml-card feature spotlight" style="--accent: var(--ml-grape)">
+        <a class="shot" href="/self-care-speedrun/" tabindex="-1" aria-hidden="true">
+          <img src="/images/self-care-speedrun.png" width="1200" height="675" alt="" loading="lazy">
         </a>
         <div class="feature-text">
           <span class="ml-tag live">New · free · plays in your browser</span>
-          <h3>Cheat Day</h3>
-          <p>The impossible shooter you never beat as a kid, except now it's your actual life firing back: traffic cones on the commute, a stapler that jams, a wedding cake guarding its slices, and a flying house called The Mortgage. Today you're allowed to cheat. The cheats menu is right there, and you still get full credit.</p>
+          <h3>Self-Care Speedrun</h3>
+          <p>Unwindr, the pushy pastel wellness app, has a coach called Bloop and five seconds per task. Drink water. Touch grass. Put the phone down. Decline the 7am meeting. Meditate while the notifications pile up. It keeps getting faster, and every tenth task is a boss routine, starting with the Sunday scaries.</p>
           <ul class="facts">
-            <li>1 player, about 5 minutes, 4 stages</li>
-            <li>8 cheats, 16 trophies, 1 small asterisk</li>
-            <li>Play on a computer or a phone held sideways</li>
+            <li>1 player, about 3 to 5 minutes a run</li>
+            <li>16 tasks, 3 boss routines, 4 scented candles for lives</li>
+            <li>Play on a phone, either way up, or a computer</li>
           </ul>
-          <a class="ml-btn" style="--accent: var(--ml-sky)" href="/cheat-day/">Play Cheat Day &#9654;</a>
+          <a class="ml-btn" style="--accent: var(--ml-grape)" href="/self-care-speedrun/">Start self-caring &#9654;</a>
         </div>
       </article>
       <div class="games-grid">
+        <article class="ml-card feature tile" style="--accent: var(--ml-sky)">
+          <a class="shot" href="/cheat-day/" tabindex="-1" aria-hidden="true">
+            <img src="/images/cheat-day.png" width="1200" height="675" alt="" loading="lazy">
+          </a>
+          <div class="feature-text">
+            <span class="ml-tag live">Free · plays in your browser</span>
+            <h3>Cheat Day</h3>
+            <p>The impossible shooter you never beat as a kid, except now it's your actual life firing back: traffic cones on the commute, a stapler that jams, a wedding cake guarding its slices, and a flying house called The Mortgage. Today you're allowed to cheat. The cheats menu is right there, and you still get full credit.</p>
+            <ul class="facts">
+              <li>1 player, about 5 minutes, 4 stages</li>
+              <li>8 cheats, 16 trophies, 1 small asterisk</li>
+              <li>Play on a computer or a phone held sideways</li>
+            </ul>
+            <a class="ml-btn" style="--accent: var(--ml-sky)" href="/cheat-day/">Play Cheat Day &#9654;</a>
+          </div>
+        </article>
         <article class="ml-card feature tile" style="--accent: var(--ml-coral)">
           <a class="shot" href="/inbox-zero-hero/" tabindex="-1" aria-hidden="true">
             <img src="/images/inbox-zero-hero.png" width="1200" height="675" alt="" loading="lazy">
@@ -220,10 +236,7 @@
     const C = { k: "#000", w: "#fff", b: "#EFE7D3", s: "#4C5966", g: "#22AA3A", l: "#80FF84", y: "#FFC845",
                 c: "#FF6B57", u: "#3DA5F4", p: "#7A5CFF", n: "#8B5A2B", t: "#008080", d: "#1D6831" };
     const games = [
-      { name: "Self-Care Speedrun", tag: "Up next", accent: "var(--ml-sunny)",
-        text: "Five-second self-care. It keeps getting faster.",
-        art: ["...s..s...","....s..s..","...s..s...",".kkkkkk...",".kcccckkk.",".kcccck.k.",".kcccckkk.",".kcccck...","..kkkk....","kkkkkkkkk."] },
-      { name: "What Year Is This Room?", tag: "Planned", accent: "var(--ml-glow)",
+      { name: "What Year Is This Room?", tag: "Up next", accent: "var(--ml-glow)",
         text: "One room, one year. How close can you get?",
         art: ["....kk....","...kssk...","...kcck...","..kcyyck..","..kcccck..","..kcyyck..","..kcccck..","...kcck...","..kssssk..",".kkkkkkkk."] },
       { name: "Crushing Debt", tag: "Planned", accent: "var(--ml-grape)",
