@@ -20,7 +20,7 @@
     var today = q ? Date.UTC(q[1], q[2] - 1, q[3]) : Date.UTC(d.getFullYear(), d.getMonth(), d.getDate());
     var n = Math.round((today - LAUNCH) / DAY) + 1;
     if (n < 1) {
-      text.textContent = "First puzzle: Monday 14 December";
+      text.textContent = "First puzzle: Monday, December 14";
       go.textContent = "Try the preview \u25B6";
       return;
     }
