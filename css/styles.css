@@ -14,6 +14,10 @@ a { color: var(--ml-slime-dark); }
 .skip { position: absolute; left: -999px; top: 8px; }
 .skip:focus { left: 8px; z-index: 10; background: #fff; padding: 8px 12px; border: var(--ml-border); }
 
+/* Keyboard focus: black on light areas, white on the dark hero. */
+a:focus-visible { outline: 3px solid #000; outline-offset: 3px; }
+.hero a:focus-visible { outline-color: #fff; }
+
 /* Header */
 .top {
   position: sticky; top: 0; z-index: 5;
@@ -73,17 +77,17 @@ a { color: var(--ml-slime-dark); }
 .cursors { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
 .cur { position: absolute; display: flex; align-items: flex-start; gap: 2px; }
 .cur b { margin-top: 18px; padding: 2px 8px; font: 700 12px/1.5 var(--ml-font); color: #000; border: 2px solid #000; white-space: nowrap; }
-.cur.c1 { color: var(--ml-sunny); left: 84%; top: 22%; animation: c1 9s ease-in-out infinite; }
-.cur.c2 { color: var(--ml-coral); left: 30%; top: 30%; animation: c2 14s ease-in-out infinite; }
-.cur.c3 { color: var(--ml-glow); left: 64%; top: 86%; animation: c3 17s ease-in-out infinite; }
+.cur.c1 { color: var(--ml-sunny); left: 58%; top: calc(6% + 62px); animation: c1 9s ease-in-out infinite; }
+.cur.c2 { color: var(--ml-coral); left: -4%; top: 88%; animation: c2 14s ease-in-out infinite; }
+.cur.c3 { color: var(--ml-glow); left: calc(100% - 128px); top: 74%; animation: c3 17s ease-in-out infinite; }
 .cur.c1 b { background: var(--ml-sunny); }
 .cur.c2 b { background: var(--ml-coral); }
 .cur.c3 b { background: var(--ml-glow); }
-/* The client heads for the logo just before the comment appears; the manager hovers over your copy;
-   Mum is mostly lost. */
-@keyframes c1 { 0% { left: 46%; top: 92%; } 32% { left: 84%; top: 20%; } 70% { left: 85%; top: 22%; } 100% { left: 46%; top: 92%; } }
-@keyframes c2 { 0% { left: 6%; top: 14%; } 35% { left: 34%; top: 46%; } 65% { left: 22%; top: 24%; } 100% { left: 6%; top: 14%; } }
-@keyframes c3 { 0% { left: 60%; top: 90%; } 25% { left: 94%; top: 70%; } 50% { left: 66%; top: 60%; } 75% { left: 92%; top: 92%; } 100% { left: 60%; top: 90%; } }
+/* Positions are within the logo's box, so nobody covers the copy or runs off the page. The client arrives just
+   before the comment appears; the manager hovers; Mum is mostly lost. */
+@keyframes c1 { 0%, 100% { left: 30%; top: 62%; } 32%, 70% { left: 58%; top: calc(6% + 62px); } }
+@keyframes c2 { 0%, 100% { left: -4%; top: 88%; } 35% { left: 8%; top: 80%; } 65% { left: 2%; top: 94%; } }
+@keyframes c3 { 0%, 100% { left: calc(100% - 128px); top: 90%; } 25% { left: calc(100% - 118px); top: 66%; } 50% { left: calc(100% - 136px); top: 76%; } 75% { left: calc(100% - 116px); top: 92%; } }
 
 /* Sections */
 .band { padding: clamp(36px, 5vw, 72px) max(5vw, 16px); max-width: 1240px; margin: 0 auto; }
@@ -98,7 +102,7 @@ a { color: var(--ml-slime-dark); }
 .daily b { font-weight: 800; }
 .daily .go { font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .daily:hover .go { text-decoration-thickness: 4px; }
-.daily:focus-visible { outline: 3px solid #000; outline-offset: -8px; }
+.daily:focus-visible { outline-offset: -8px; }
 
 /* The newest game gets the wide spotlight. Its picture is always shown whole (16:9). */
 .feature { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
@@ -117,20 +121,19 @@ a { color: var(--ml-slime-dark); }
 .tile p { margin: 0 0 4px; font-size: 16px; line-height: 1.35; }
 .tile:hover h3 { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 4px; }
 .tile:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--ml-outline); }
-.tile:focus-visible { outline: 3px solid #000; outline-offset: 4px; }
 .tile .labels { margin-top: auto; }
 .labels { display: flex; flex-wrap: wrap; gap: 6px; }
 .labels span { padding: 2px 7px; font: 500 13px/1.3 var(--ml-font); background: var(--ml-beige); border: 2px solid var(--ml-outline); }
 .ml-tag.live { background: var(--ml-sunny); }
 
 /* Coming soon */
-.soon-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 24px; }
-.game { display: flex; flex-direction: column; }
-.game .art { background: var(--accent); border-bottom: var(--ml-border); padding: 22px; display: grid; place-items: center; }
-.game .art svg { width: 96px; height: 96px; }
-.game-text { padding: 16px 18px 20px; }
-.game-text h3 { margin: 10px 0 6px; font-size: 22px; }
-.game-text p { margin: 0; font-size: 16px; color: var(--ml-ink-soft); }
+.soon-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 20px 26px; }
+.game { display: flex; }
+.game .art { flex: 0 0 96px; background: var(--accent); border-right: var(--ml-border); display: grid; place-items: center; }
+.game .art svg { width: 60px; height: 60px; }
+.game-text { padding: 12px 16px 14px; }
+.game-text h3 { margin: 8px 0 4px; font-size: 20px; }
+.game-text p { margin: 0; font-size: 16px; line-height: 1.35; color: var(--ml-ink-soft); }
 
 /* About */
 .about-inner { display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: clamp(20px, 3vw, 40px); align-items: start;
@@ -197,8 +200,6 @@ a { color: var(--ml-slime-dark); }
   .brand { font-size: 18px; }
   .brand small, .top nav .wide { display: none; }
   .top nav a { padding: 10px 8px; }
-  .game .art { padding: 14px; }
-  .game .art svg { width: 72px; height: 72px; }
 }
 
 @media (max-width: 350px) {
@@ -208,5 +209,5 @@ a { color: var(--ml-slime-dark); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .pin, .cur { animation: none; }
+  .pin, .hero .cur { animation: none; }
 }

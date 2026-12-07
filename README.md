@@ -13,4 +13,4 @@ Cards use 1200x675 WebP files in `images/`. To convert a game's `home-card.png` 
 
     python -c "from PIL import Image; Image.open('../throwback-attack/images/home-card.png').convert('RGB').save('images/throwback-attack.webp', quality=82, method=6)"
 
-When a new game launches: move the old spotlight game into a tile, put the new one in the spotlight, and change the hero's "New" button.
+When a new game launches: move the old spotlight game into a tile, put the new one in the spotlight, and change the hero's "New" button and add the game to `sitemap.xml`.
