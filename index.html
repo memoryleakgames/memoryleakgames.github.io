@@ -58,10 +58,14 @@
         </div>
       </div>
       <div class="hero-logo">
-        <img src="/brand/logo/logo.png" width="1024" height="1024"
-             alt="MemoryLeak Games logo: a beige pixel-art CRT monitor with green slime leaking out of the screen">
+        <!-- Phones get the hand-pixelled icon: the full logo is never shrunk to icon size. -->
+        <picture>
+          <source media="(max-width: 760px), (max-height: 480px) and (orientation: landscape)" srcset="/brand/icons/icon-128.png" width="128" height="128">
+          <img src="/brand/logo/logo.webp" width="1024" height="1024"
+               alt="MemoryLeak Games logo: a beige pixel-art CRT monitor with green slime leaking out of the screen">
+        </picture>
         <!-- The hero is a design file: the logo is "selected" and the client has notes. -->
-        <div class="sel" aria-hidden="true"><span class="sel-label">logo.png · 1024 × 1024</span><i></i><i></i><i></i><i></i></div>
+        <div class="sel" aria-hidden="true"><span class="sel-label size">logo.png · 1024 × 1024</span><span class="sel-label joke">Can the logo be bigger?</span><i></i><i></i><i></i><i></i></div>
         <div class="pin" aria-hidden="true"><b>Client</b> <span id="pin-text">Can the logo be bigger?</span></div>
       </div>
       <!-- Everyone else in the file. -->
@@ -72,153 +76,94 @@
       </div>
     </section>
 
+    <!-- js/daily-strip.js fills this in: the launch date, then today's puzzle number, then your score. -->
+    <a class="daily" id="daily-strip" href="/daily/then-vs-now/">
+      <b>MemoryLeak Daily</b>
+      <span id="daily-text">Then vs Now, a one-minute price puzzle</span>
+      <span class="go" id="daily-go">Play &#9654;</span>
+    </a>
+
     <section class="band" id="games" aria-labelledby="games-h">
       <h2 id="games-h">Play now</h2>
       <article class="ml-card feature spotlight" style="--accent: var(--ml-coral)">
         <a class="shot" href="/throwback-attack/" tabindex="-1" aria-hidden="true">
-          <img src="/images/throwback-attack.png" width="1200" height="675" alt="" loading="lazy">
+          <img src="/images/throwback-attack.webp" width="1200" height="675" alt="" loading="lazy">
         </a>
         <div class="feature-text">
           <span class="ml-tag live">New · free · plays in your browser</span>
           <h3>Throwback Attack</h3>
-          <p>The past and the present finally throw things at each other. Pick a boxed action figure, from the Skater (wallet chain!) to the Remote Worker (mute button, unused), then take turns lobbing skateboards, shaken sodas and recurring meetings across playsets that fall apart. Mind the wind.</p>
-          <ul class="facts">
-            <li>12 action figures: 6 Then, 6 Now, each with 3 specials</li>
-            <li>Beat 5 opponents for your report card, or play 2 players on one device</li>
-            <li>Play on a computer or a phone held sideways</li>
-          </ul>
+          <p>The past and the present finally throw things at each other. Pick a boxed action figure, then take turns lobbing skateboards, shaken sodas and recurring meetings across playsets that fall apart.</p>
+          <div class="labels"><span>1 or 2 players</span> <span>Phone sideways</span></div>
           <a class="ml-btn" style="--accent: var(--ml-coral)" href="/throwback-attack/">Play Throwback Attack &#9654;</a>
         </div>
       </article>
+      <!-- One tile per game: picture, name, one line, then time and players, then how to hold a phone.
+           Pictures are WebP (README.md has the command). -->
       <div class="games-grid">
-        <article class="ml-card feature tile" style="--accent: var(--ml-grape)">
-          <a class="shot" href="/some-me-time/" tabindex="-1" aria-hidden="true">
-            <img src="/images/some-me-time.png" width="1200" height="675" alt="" loading="lazy">
-          </a>
-          <div class="feature-text">
-            <span class="ml-tag live">Free · plays in your browser</span>
+        <a class="ml-card tile" style="--accent: var(--ml-grape)" href="/some-me-time/">
+          <img src="/images/some-me-time.webp" width="1200" height="675" alt="" loading="lazy">
+          <div class="tile-text">
             <h3>Some Me-Time</h3>
-            <p>Fit some me-time into a week that doesn't want you to. Unwindr, the pushy wellness app, and its blob coach Bloop keep adding to your self-care list: water and an early night at first, then cold plunges, sound baths and mouth taping. Squeeze it all into a week that's already full. The best weeks keep a whole day empty.</p>
-            <ul class="facts">
-              <li>20 weeks in 4 chapters: a normal week, a new job, wedding season, moving flat</li>
-              <li>Up to 3 stars a week. No timers, no losing</li>
-              <li>Play on a phone or a computer</li>
-            </ul>
-            <a class="ml-btn" style="--accent: var(--ml-grape)" href="/some-me-time/">Plan my week &#9654;</a>
+            <p>Fit self-care into a week that doesn't want you to.</p>
+            <div class="labels"><span>No timer · 1 player</span> <span>Phone or computer</span></div>
           </div>
-        </article>
-        <article class="ml-card feature tile" style="--accent: var(--ml-sky)">
-          <a class="shot" href="/cheat-day/" tabindex="-1" aria-hidden="true">
-            <img src="/images/cheat-day.png" width="1200" height="675" alt="" loading="lazy">
-          </a>
-          <div class="feature-text">
-            <span class="ml-tag live">Free · plays in your browser</span>
+        </a>
+        <a class="ml-card tile" style="--accent: var(--ml-sky)" href="/cheat-day/">
+          <img src="/images/cheat-day.webp" width="1200" height="675" alt="" loading="lazy">
+          <div class="tile-text">
             <h3>Cheat Day</h3>
-            <p>The impossible shooter you never beat as a kid, except now it's your actual life firing back: traffic cones on the commute, a stapler that jams, a wedding cake guarding its slices, and a flying house called The Mortgage. Today you're allowed to cheat. The cheats menu is right there, and you still get full credit.</p>
-            <ul class="facts">
-              <li>1 player, about 5 minutes, 4 stages</li>
-              <li>8 cheats, 16 trophies, 1 small asterisk</li>
-              <li>Play on a computer or a phone held sideways</li>
-            </ul>
-            <a class="ml-btn" style="--accent: var(--ml-sky)" href="/cheat-day/">Play Cheat Day &#9654;</a>
+            <p>The impossible shooter. Today you're allowed to cheat.</p>
+            <div class="labels"><span>5 min · 1 player</span> <span>Phone sideways</span></div>
           </div>
-        </article>
-        <article class="ml-card feature tile" style="--accent: var(--ml-coral)">
-          <a class="shot" href="/inbox-zero-hero/" tabindex="-1" aria-hidden="true">
-            <img src="/images/inbox-zero-hero.png" width="1200" height="675" alt="" loading="lazy">
-          </a>
-          <div class="feature-text">
-            <span class="ml-tag live">Free · plays in your browser</span>
+        </a>
+        <a class="ml-card tile" style="--accent: var(--ml-coral)" href="/inbox-zero-hero/">
+          <img src="/images/inbox-zero-hero.webp" width="1200" height="675" alt="" loading="lazy">
+          <div class="tile-text">
             <h3>Inbox Zero Hero</h3>
-            <p>A workweek of email in a 90s dial-up mail program, one message at a time. Reply, archive or snooze. The boss always gets a reply. Never reply-all. Hit 99 unread and you burn out.</p>
-            <ul class="facts">
-              <li>About five minutes, Monday to Friday</li>
-              <li>A new rule every morning, and a job title on Friday</li>
-              <li>Made for phones too: swipe to sort</li>
-            </ul>
-            <a class="ml-btn" style="--accent: var(--ml-coral)" href="/inbox-zero-hero/">Start Monday &#9654;</a>
+            <p>A workweek of email. Never reply-all.</p>
+            <div class="labels"><span>5 min · 1 player</span> <span>Phone: swipe</span></div>
           </div>
-        </article>
-        <article class="ml-card feature tile" style="--accent: var(--ml-sunny)">
-          <a class="shot" href="/daily/then-vs-now/" tabindex="-1" aria-hidden="true">
-            <img src="/images/daily.png" width="1200" height="675" alt="" loading="lazy">
-          </a>
-          <div class="feature-text">
-            <span class="ml-tag live">Free · a new puzzle every day</span>
-            <h3>MemoryLeak Daily: Then vs Now</h3>
-            <p>Five prices from back then, and what they'd cost now if they'd only kept up with inflation. Did they really go up more, or less? Keep the streak, share the score.</p>
-            <ul class="facts">
-              <li>About a minute a day, five rounds</li>
-              <li>Real prices from 1984 to 2010, each checked against its source</li>
-              <li>Made for phones too: tap to guess</li>
-            </ul>
-            <a class="ml-btn" style="--accent: var(--ml-sunny)" href="/daily/then-vs-now/">Play today's puzzle &#9654;</a>
+        </a>
+        <a class="ml-card tile" style="--accent: var(--ml-sunny)" href="/daily/then-vs-now/">
+          <img src="/images/daily.webp" width="1200" height="675" alt="" loading="lazy">
+          <div class="tile-text">
+            <h3>Then vs Now</h3>
+            <p>Five old prices. Did they beat inflation?</p>
+            <div class="labels"><span>1 min · 1 player</span> <span>Phone: tap</span></div>
           </div>
-        </article>
-        <article class="ml-card feature tile" style="--accent: var(--ml-grape)">
-          <a class="shot" href="/kitchen-appliance-quiz/" tabindex="-1" aria-hidden="true">
-            <img src="/images/kitchen-appliance-quiz.png" width="1200" height="675" alt="" loading="lazy">
-          </a>
-          <div class="feature-text">
-            <span class="ml-tag live">Free · plays in your browser</span>
+        </a>
+        <a class="ml-card tile" style="--accent: var(--ml-grape)" href="/kitchen-appliance-quiz/">
+          <img src="/images/kitchen-appliance-quiz.webp" width="1200" height="675" alt="" loading="lazy">
+          <div class="tile-text">
             <h3>Which Kitchen Appliance Are You?</h3>
-            <p>A very scientific personality quiz from a 2011 quiz site that never existed. Ten questions. One appliance. No take-backs.</p>
-            <ul class="facts">
-              <li>About 2 minutes, then a result card to share</li>
-              <li>12 appliances, 1 bread maker that peaked in 2003</li>
-              <li>Made for phones too: tap to answer</li>
-            </ul>
-            <a class="ml-btn" style="--accent: var(--ml-grape)" href="/kitchen-appliance-quiz/">Take the quiz &#9654;</a>
+            <p>Ten questions. One appliance. No take-backs.</p>
+            <div class="labels"><span>2 min · 1 player</span> <span>Phone: tap</span></div>
           </div>
-        </article>
-        <article class="ml-card feature tile" style="--accent: var(--ml-glow)">
-          <a class="shot" href="/subscription-snake/" tabindex="-1" aria-hidden="true">
-            <img src="/images/subscription-snake.png" width="1200" height="675" alt="" loading="lazy">
-          </a>
-          <div class="feature-text">
-            <span class="ml-tag live">Free · plays in your browser</span>
+        </a>
+        <a class="ml-card tile" style="--accent: var(--ml-glow)" href="/subscription-snake/">
+          <img src="/images/subscription-snake.webp" width="1200" height="675" alt="" loading="lazy">
+          <div class="tile-text">
             <h3>Subscription Snake</h3>
-            <p>The snake game from your old phone, except every snack is a subscription. Every one makes you longer. Cancelling is the hard part.</p>
-            <ul class="facts">
-              <li>1 player, a lunch break or less</li>
-              <li>15 subscriptions, 1 cancel button (somewhere)</li>
-              <li>Play on a phone held sideways or upright</li>
-            </ul>
-            <a class="ml-btn" style="--accent: var(--ml-glow)" href="/subscription-snake/">Play Subscription Snake &#9654;</a>
+            <p>Every snack is a subscription. Cancelling is the hard part.</p>
+            <div class="labels"><span>2–5 min · 1 player</span> <span>Phone: any way up</span></div>
           </div>
-        </article>
-        <article class="ml-card feature tile" style="--accent: var(--ml-sky)">
-          <a class="shot" href="/click-o-mania-98/" tabindex="-1" aria-hidden="true">
-            <img src="/images/click-o-mania-98.png" width="1200" height="675" alt="" loading="lazy">
-          </a>
-          <div class="feature-text">
-            <span class="ml-tag live">Free · plays in your browser</span>
+        </a>
+        <a class="ml-card tile" style="--accent: var(--ml-sky)" href="/click-o-mania-98/">
+          <img src="/images/click-o-mania-98.webp" width="1200" height="675" alt="" loading="lazy">
+          <div class="tile-text">
             <h3>Click-o-Mania '98</h3>
-            <p>A totally legitimate puzzle game from 1998. Match tiles, close the pop-ups, ignore the paperclip and survive the workday.</p>
-            <ul class="facts">
-              <li>1 player, about 5 minutes: one 9-to-5 shift</li>
-              <li>7 distractions, 0 of them helpful</li>
-              <li>Made for phones too: tap to play</li>
-            </ul>
-            <a class="ml-btn" style="--accent: var(--ml-sky)" href="/click-o-mania-98/">Play Click-o-Mania '98 &#9654;</a>
+            <p>Match tiles, close the pop-ups, survive the workday.</p>
+            <div class="labels"><span>5 min · 1 player</span> <span>Phone: tap</span></div>
           </div>
-        </article>
-        <article class="ml-card feature tile" style="--accent: var(--ml-sunny)">
-          <a class="shot" href="/block-lobbers/" tabindex="-1" aria-hidden="true">
-            <img src="/images/block-lobbers.jpg" width="960" height="540" alt="" loading="lazy">
-          </a>
-          <div class="feature-text">
-            <span class="ml-tag live">Free · plays in your browser</span>
+        </a>
+        <a class="ml-card tile" style="--accent: var(--ml-sunny)" href="/block-lobbers/">
+          <img src="/images/block-lobbers.webp" width="960" height="540" alt="" loading="lazy">
+          <div class="tile-text">
             <h3>Block Lobbers</h3>
-            <p>Take turns lobbing rocks, bombs, fireworks and even a disco ball across a blocky landscape. Last one standing wins.</p>
-            <ul class="facts">
-              <li>2 players, one keyboard or one phone</li>
-              <li>14 weapons, 2 very bad ideas</li>
-              <li>Add it to your home screen to play like an app</li>
-            </ul>
-            <a class="ml-btn" style="--accent: var(--ml-sunny)" href="/block-lobbers/">Play Block Lobbers &#9654;</a>
+            <p>Lob rocks, bombs and a disco ball. Last one standing wins.</p>
+            <div class="labels"><span>2 players</span> <span>Phone sideways</span></div>
           </div>
-        </article>
+        </a>
       </div>
     </section>
 
@@ -273,8 +218,9 @@
       </article>`).join("");
   }
   </script>
-  <!-- Cloudflare Web Analytics (cookie-free). Dashboard: Cloudflare > Web Analytics > memoryleakgames.com -->
+  <script src="/js/daily-strip.js"></script>
   <script src="/js/hero-bg.js" defer></script>
+  <!-- Cloudflare Web Analytics (cookie-free). Dashboard: Cloudflare > Web Analytics > memoryleakgames.com -->
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "4a791e67596e4e0abd8a92e2fd5c1e85"}'></script>
 </body>
 </html>

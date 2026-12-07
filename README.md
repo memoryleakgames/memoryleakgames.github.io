@@ -6,3 +6,11 @@ Home page and shared brand kit for MemoryLeak Games, served by GitHub Pages at h
 - `brand/`: logo, icons, `brand.css` and `arcade-bar.js` for every game (see https://memoryleakgames.com/brand/)
 
 Run locally: `python -m http.server 8000`, then open http://localhost:8000.
+
+## Game pictures
+
+Cards use 1200x675 WebP files in `images/`. To convert a game's `home-card.png` (needs Python with Pillow):
+
+    python -c "from PIL import Image; Image.open('../throwback-attack/images/home-card.png').convert('RGB').save('images/throwback-attack.webp', quality=82, method=6)"
+
+When a new game launches: move the old spotlight game into a tile, put the new one in the spotlight, and change the hero's "New" button.

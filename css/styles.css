@@ -56,6 +56,7 @@ a { color: var(--ml-slime-dark); }
 .sel i:nth-of-type(2) { right: -6px; top: -6px; }
 .sel i:nth-of-type(3) { left: -6px; bottom: -6px; }
 .sel i:nth-of-type(4) { right: -6px; bottom: -6px; }
+.sel-label.joke { display: none; background: var(--ml-sunny); }
 .sel-label { position: absolute; left: -2px; top: -30px; padding: 2px 8px; background: var(--ml-sky); color: #000; font: 500 12px/1.5 var(--ml-font); white-space: nowrap; }
 
 /* The client's comment pops up now and then (hero-bg.js changes the words each time). */
@@ -88,23 +89,39 @@ a { color: var(--ml-slime-dark); }
 .band { padding: clamp(36px, 5vw, 72px) max(5vw, 16px); max-width: 1240px; margin: 0 auto; }
 .lede { margin: -8px 0 22px; color: var(--ml-ink-soft); }
 
-/* Featured game */
-.feature { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+/* MemoryLeak Daily strip under the hero */
+.daily {
+  display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 2px 18px;
+  min-height: 56px; padding: 12px max(5vw, 16px);
+  background: var(--ml-sunny); color: #000; text-decoration: none; border-bottom: var(--ml-border);
+}
+.daily b { font-weight: 800; }
+.daily .go { font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.daily:hover .go { text-decoration-thickness: 4px; }
+.daily:focus-visible { outline: 3px solid #000; outline-offset: -8px; }
+
+/* The newest game gets the wide spotlight. Its picture is always shown whole (16:9). */
+.feature { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
 .feature .shot { border-right: var(--ml-border); background: #0b1220; }
 .feature .shot img { width: 100%; height: 100%; object-fit: cover; }
-.feature-text { padding: clamp(20px, 3vw, 36px); display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
-.feature-text h3 { font-size: clamp(30px, 3.4vw, 42px); }
-.feature-text p { margin: 0; }
-.feature + .feature { margin-top: 32px; }
-/* The newest game gets the wide spotlight; the rest sit two to a row, picture on top. */
-.games-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; margin-top: 32px; }
-.games-grid .feature { margin: 0; grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
-.games-grid .feature .shot { border-right: 0; border-bottom: var(--ml-border); aspect-ratio: 16 / 9; }
-.games-grid .feature-text h3 { font-size: clamp(24px, 2.4vw, 30px); }
-.games-grid .feature-text .ml-btn { margin-top: auto; }
+.feature-text { padding: 18px 24px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 10px; }
+.feature-text h3 { font-size: 32px; }
+.feature-text p { margin: 0; font-size: 16px; }
+
+/* Every other game is a short tile, and the whole tile is the link. */
+.games-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; margin-top: 32px; }
+.tile { display: flex; flex-direction: column; text-decoration: none; }
+.tile img { width: 100%; border-bottom: var(--ml-border); }
+.tile-text { flex: 1; display: flex; flex-direction: column; gap: 6px; padding: 14px 16px 16px; border-top: 8px solid var(--accent); }
+.tile h3 { font-size: 21px; line-height: 1.1; }
+.tile p { margin: 0 0 4px; font-size: 16px; line-height: 1.35; }
+.tile:hover h3 { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 4px; }
+.tile:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--ml-outline); }
+.tile:focus-visible { outline: 3px solid #000; outline-offset: 4px; }
+.tile .labels { margin-top: auto; }
+.labels { display: flex; flex-wrap: wrap; gap: 6px; }
+.labels span { padding: 2px 7px; font: 500 13px/1.3 var(--ml-font); background: var(--ml-beige); border: 2px solid var(--ml-outline); }
 .ml-tag.live { background: var(--ml-sunny); }
-.facts { margin: 0 0 8px; padding-left: 1.2em; color: var(--ml-ink-soft); }
-.facts li { margin: 2px 0; }
 
 /* Coming soon */
 .soon-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 24px; }
@@ -127,20 +144,53 @@ a { color: var(--ml-slime-dark); }
 .foot a { color: #E3DDCC; padding: 8px 0; }
 .foot span { margin-right: auto; }
 
-@media (max-width: 760px) {
-  .hero { grid-template-columns: 1fr; text-align: left; }
-  .hero-text { justify-self: start; order: 2; }
-  .hero-logo { order: 1; max-width: 240px; justify-self: center; margin-top: 16px; }
-  .pin { right: auto; left: 62%; top: 52%; max-width: 150px; font-size: 12px; }
-  .cur.c2 { display: none; }
-  @keyframes c1 { 0% { left: 10%; top: 60%; } 32% { left: 68%; top: 26%; } 70% { left: 69%; top: 27%; } 100% { left: 10%; top: 60%; } }
-  .cur.c3 { left: 8%; top: 30%; }
-  @keyframes c3 { 0% { left: 6%; top: 40%; } 50% { left: 10%; top: 12%; } 100% { left: 6%; top: 40%; } }
+@media (max-width: 1120px) {
   .feature { grid-template-columns: 1fr; }
   .feature .shot { border-right: 0; border-bottom: var(--ml-border); }
-  .games-grid { grid-template-columns: 1fr; }
+  .feature .shot img { height: auto; }
+}
+/* Phones, either way up: headline first, with the pixel icon beside it and the client's note as its label. */
+@media (max-width: 760px), (max-height: 480px) and (orientation: landscape) {
+  .hero { display: block; padding: 26px max(5vw, 16px) 24px; }
+  .hero-text { max-width: none; justify-self: stretch; }
+  .hero h1 { max-width: calc(100% - 150px); font-size: 32px; }
+  .hero p { margin-bottom: 18px; font-size: 16px; }
+  .hero-buttons { gap: 12px; }
+  .hero-cta { font-size: 16px; }
+  .hero-logo { position: absolute; right: max(5vw, 24px); top: 44px; width: 128px; }
+  .hero-logo img { filter: none; image-rendering: pixelated; }
+  .sel { inset: -4px; }
+  .sel-label.joke { display: block; left: auto; right: -2px; top: -25px; padding: 2px 6px; }
+  .sel-label.size, .pin, .cur { display: none; }
+}
+@media (max-width: 760px) {
+  .daily { justify-content: flex-start; }
+  .games-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 16px; }
+  .tile-text { padding: 10px 10px 12px; border-top-width: 6px; }
+  .tile h3 { font-size: 17px; }
+  .tile p { font-size: 14px; }
+  .labels { gap: 4px; }
+  .labels span { padding: 1px 5px; font-size: 12px; }
   .about-inner { grid-template-columns: 1fr; }
   .about-inner img { width: 64px; height: 64px; }
+}
+@media (max-width: 760px) and (orientation: portrait) {
+  .hero h1 { min-height: 150px; } /* clears the icon */
+}
+@media (max-width: 350px) {
+  .hero h1 { max-width: none; min-height: 0; font-size: 28px; padding-right: 100px; }
+  .hero-logo { width: 64px; }
+}
+@media (max-height: 480px) and (orientation: landscape) {
+  .top { position: static; padding-block: 2px; }
+  .hero { padding-block: 16px; }
+  .hero h1 { margin-bottom: 12px; font-size: 28px; }
+  .hero p { max-width: calc(100% - 170px); margin-bottom: 12px; }
+}
+/* Sideways in Safari with its bars showing: the buttons must still fit. */
+@media (max-height: 320px) and (orientation: landscape) {
+  .hero p { display: none; }
+  .hero-logo { top: 42px; width: 64px; }
 }
 @media (max-width: 600px) {
   .top { flex-wrap: nowrap; gap: 8px; }
@@ -149,6 +199,12 @@ a { color: var(--ml-slime-dark); }
   .top nav a { padding: 10px 8px; }
   .game .art { padding: 14px; }
   .game .art svg { width: 72px; height: 72px; }
+}
+
+@media (max-width: 350px) {
+  .brand { gap: 6px; font-size: 16px; }
+  .top nav { flex-wrap: nowrap; }
+  .top nav a { padding: 10px 5px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
