@@ -1,4 +1,5 @@
-/* MemoryLeak Games input helper, version 1 (Dec 10, 2026).
+/* MemoryLeak Games input helper, version 2 (Dec 10, 2026).
+ * v2: a key pressed and released between two update() calls still counts as pressed for one frame.
  * Master copy: site/brand/input.js. Each game keeps its own copy and loads it locally;
  * never load this from /brand/ at run time. Classic script, no dependencies.
  * Test page: https://memoryleakgames.com/brand/controllers.html
@@ -40,7 +41,7 @@
   "use strict";
   var ML = (window.ML = window.ML || {});
   if (ML.input) return;
-  var VERSION = 1;
+  var VERSION = 2;
 
   function store(key, val) {
     try {
@@ -114,6 +115,7 @@
 
   // ---------- Keyboard and pointer ----------
   var keys = Object.create(null);
+  var taps = Object.create(null);
   var lastKind = "mouse";
   var lastPad = -1;
   var touchSeen = false;
@@ -123,6 +125,7 @@
   }
   addEventListener("keydown", function (e) {
     keys[e.code] = true;
+    if (!e.repeat) taps[e.code] = (taps[e.code] || 0) + 1; // counts presses, so a tap between frames isn't lost
     if (e.code !== "Tab" || !e.repeat) setKind("keyboard");
   }, true);
   addEventListener("keyup", function (e) { keys[e.code] = false; }, true);
@@ -221,6 +224,7 @@
     var joinWait = [];
     var prev = {}; // source -> {action: bool} at the game's last update()
     var now = {};
+    var seenTaps = Object.assign({}, taps); // key press counts at this helper's last update()
     var menuRoot = null;
     var menuPrev = {};
     var repeatAt = {};
@@ -236,7 +240,10 @@
       var a = actions[act];
       if (!a) return false;
       if (src === "kb") {
-        for (var i = 0; i < a.keys.length; i++) if (keys[a.keys[i]]) return true;
+        for (var i = 0; i < a.keys.length; i++) {
+          var c = a.keys[i];
+          if (keys[c] || (taps[c] || 0) !== (seenTaps[c] || 0)) return true;
+        }
         return false;
       }
       var pad = padBy(+src.slice(4));
@@ -459,7 +466,7 @@
     var api = {
       version: VERSION,
       actions: actions,
-      update: function () { prev = now; now = snapshot(); },
+      update: function () { prev = now; now = snapshot(); seenTaps = Object.assign({}, taps); },
       down: function (act, p) { return test(now, act, p); },
       pressed: function (act, p) { return edge(act, p, true); },
       released: function (act, p) { return edge(act, p, false); },
