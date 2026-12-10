@@ -4,6 +4,8 @@ Home page and shared brand kit for MemoryLeak Games, served by GitHub Pages at h
 
 - `index.html`, `css/styles.css`: the home page
 - `brand/`: logo, icons, `brand.css` and `arcade-bar.js` for every game (see https://memoryleakgames.com/brand/)
+- `brand/input.js`: shared controls helper (keyboard, controllers, menus, settings), copied into each game;
+  `brand/controllers.html` is its test page. `python tools/check_copies.py` lists out-of-date copies in games.
 
 Run locally: `python -m http.server 8000`, then open http://localhost:8000.
 

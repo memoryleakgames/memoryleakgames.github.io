@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Controller test · MemoryLeak Games</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 64x64">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="brand.css">
+  <style>
+    * { box-sizing: border-box; min-width: 0; }
+    body { margin: 0; background: var(--ml-paper); color: var(--ml-ink); font: 400 calc(16px * var(--ml-text-scale)) / 1.5 var(--ml-font); overflow-x: clip; }
+    main { max-width: 1100px; margin: 0 auto; padding: calc(20px + var(--ml-safe)) max(4vw, 16px, var(--ml-safe)) 64px; }
+    h1 { font-size: calc(clamp(30px, 4vw, 44px) * var(--ml-text-scale)); font-weight: 800; line-height: 1.05; margin: 12px 0 8px; }
+    h2 { font-size: calc(24px * var(--ml-text-scale)); font-weight: 800; margin: 36px 0 8px; }
+    p { max-width: 70ch; margin: 0 0 10px; }
+    section { margin-top: 8px; }
+    .status { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+    .pads { display: grid; gap: 16px; }
+    .pad { padding: 14px; }
+    .pad h3 { margin: 0 0 4px; font-size: 1.1em; font-weight: 700; word-break: break-word; }
+    .pad .meta { font-size: .9em; color: var(--ml-ink-soft); margin-bottom: 10px; }
+    .btns { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 6px; }
+    .b { border: 2px solid #000; background: #fff; padding: 4px 6px; font-size: .85em; line-height: 1.2; }
+    .b small { display: block; color: var(--ml-ink-soft); }
+    .b.on { background: var(--ml-glow); }
+    .sticks { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 12px; align-items: center; }
+    .stick { width: 84px; height: 84px; border: 2px solid #000; background: #fff; position: relative; }
+    .stick i { position: absolute; width: 14px; height: 14px; margin: -7px 0 0 -7px; background: var(--ml-coral); border: 2px solid #000; left: 50%; top: 50%; }
+    .stick b { position: absolute; bottom: -1.6em; left: 0; font-size: .8em; font-weight: 500; white-space: nowrap; }
+    .acts { display: flex; flex-wrap: wrap; gap: 6px; }
+    .acts span { border: 2px solid #000; padding: 6px 10px; background: #fff; }
+    .acts span.on { background: var(--ml-glow); }
+    .menu { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; max-width: 560px; }
+    .menu .ml-btn { width: 100%; }
+    .slots { display: flex; flex-wrap: wrap; gap: 12px; }
+    .slot { padding: 12px 14px; min-width: 220px; }
+    .empty { padding: 14px; border: 2px dashed #000; background: #fff; max-width: 560px; }
+    .wrap { overflow-x: auto; }
+    #log { font-weight: 700; min-height: 1.5em; }
+  </style>
+</head>
+<body>
+  <script src="arcade-bar.js"></script>
+  <main id="main">
+    <h1>Controller test</h1>
+    <p>Check a controller, keyboard or TV before playing. Press any button on your controller: browsers keep controllers hidden until you press one. Use the D-pad or stick to move between buttons on this page, the bottom button to press one, and the right button to go back.</p>
+    <div class="status" aria-live="polite">
+      <span class="ml-tag" id="st-device">Using: mouse</span>
+      <span class="ml-tag" id="st-family">Controller type: none yet</span>
+      <span class="ml-tag" id="st-count">Controllers: 0</span>
+    </div>
+    <p id="tv" hidden><b>Playing on a TV?</b> Set <b>Text size</b> to <b>TV</b> below for bigger text.</p>
+
+    <h2>Controllers</h2>
+    <div class="pads" id="pads"><div class="empty">No controller yet. Connect one (USB or Bluetooth), then press a button on it.</div></div>
+
+    <h2>What games read</h2>
+    <p>The standard actions every MemoryLeak game uses. Each lights up while you hold it, from any keyboard or controller.</p>
+    <div class="acts" id="acts"></div>
+    <p style="margin-top:10px">Left stick: <span id="mv">0, 0</span> · Right stick: <span id="am">0, 0</span></p>
+
+    <h2>Menu test</h2>
+    <p>Move between these with the D-pad, stick or arrow keys, and press one.</p>
+    <div class="menu" id="menu">
+      <button class="ml-btn" data-ml-default>Play</button>
+      <button class="ml-btn" style="--accent:var(--ml-sunny)">How to play</button>
+      <button class="ml-btn" style="--accent:var(--ml-sky)">Settings</button>
+      <button class="ml-btn" style="--accent:var(--ml-sunny)">Weapons</button>
+      <button class="ml-btn" style="--accent:var(--ml-sky)">Level</button>
+      <button class="ml-btn" style="--accent:var(--ml-coral)" data-ml-back>Back</button>
+    </div>
+    <p id="log" aria-live="polite"></p>
+    <button class="ml-btn" id="rumble" style="--accent:var(--ml-grape);color:#fff">Rumble</button>
+
+    <h2>Two players</h2>
+    <p>Press Join, then press the confirm button (or Enter on the keyboard) on the device that player will use. The keyboard counts as a device.</p>
+    <div class="slots">
+      <div class="ml-card slot"><b>Player 1</b><p id="s0">Not joined</p><button class="ml-btn" data-join="0">Join</button></div>
+      <div class="ml-card slot"><b>Player 2</b><p id="s1">Not joined</p><button class="ml-btn" data-join="1">Join</button></div>
+    </div>
+
+    <h2>Settings</h2>
+    <p>Shared by every MemoryLeak game on this device.</p>
+    <div id="settings"></div>
+
+    <h2>How to play card</h2>
+    <p>Games build this table from their own actions. The column for the device you're using comes first.</p>
+    <div class="wrap" id="table"></div>
+  </main>
+
+  <script src="input.js"></script>
+  <script>
+  (function () {
+    "use strict";
+    var $ = function (id) { return document.getElementById(id); };
+    var log = function (t) { $("log").textContent = t; };
+    var input = ML.input.create({
+      players: 2,
+      actions: {
+        confirm: { keys: ["Enter", "NumpadEnter", "Space"], pad: [0], label: "Confirm, main action", touch: "Tap" },
+        back: { keys: ["Escape", "Backspace"], pad: [1], label: "Back", touch: "Back button" },
+        pause: { keys: ["Escape", "KeyP"], pad: [9], label: "Pause", touch: "Pause button" },
+        help: { keys: ["KeyH", "Slash"], pad: [8], label: "How to play", touch: "Help button" },
+        mute: { keys: ["KeyM"], pad: [], label: "Mute", touch: "Mute button" },
+        up: { keys: ["ArrowUp", "KeyW"], pad: [12], axis: [1, -1], label: "Move up", touch: "Drag" },
+        fine: { keys: ["ShiftLeft", "ShiftRight"], pad: [6], label: "Fine steps (hold)", touch: "Small step buttons" },
+        next: { keys: ["KeyE", "PageDown", "Tab"], pad: [5], label: "Next item", touch: "Tap the item" },
+      },
+      onPauseKey: function () { log("Pause key pressed"); },
+      onMenuBack: function () { log("Back pressed"); },
+    });
+    input.menu($("main"));
+
+    // Menu buttons
+    Array.prototype.forEach.call($("menu").querySelectorAll("button"), function (b) {
+      b.addEventListener("click", function () { log(b.textContent + " pressed"); });
+    });
+    $("rumble").addEventListener("click", function () {
+      var pad = ML.input.pads()[0];
+      if (!pad) return log("No controller to rumble");
+      if (!pad.vibrationActuator) return log("This browser can't rumble this controller");
+      input.rumble(undefined, 300, 0.8);
+      log("Rumble sent");
+    });
+
+    // Two players
+    Array.prototype.forEach.call(document.querySelectorAll("[data-join]"), function (b) {
+      b.addEventListener("click", function () {
+        var slot = +b.getAttribute("data-join");
+        $("s" + slot).textContent = "Waiting: press confirm on that device…";
+        setTimeout(function () { // let this click's own Enter/confirm press finish first
+          input.join(slot, function (src) {
+            $("s" + slot).textContent = src === "kb" ? "Keyboard" : "Controller " + (+src.slice(4) + 1) + " (" + ML.input.family(ML.input.pads().filter(function (p) { return "pad:" + p.index === src; })[0]) + ")";
+          });
+        }, 250);
+      });
+    });
+
+    // Settings and the controls table
+    $("settings").appendChild(ML.input.settingsPanel());
+    function drawTable() { $("table").replaceChildren(input.controlsTable()); }
+    drawTable();
+    ML.input.settings.onChange(drawTable);
+
+    // Live view
+    var ACTS = ["confirm", "back", "pause", "help", "mute", "up", "down", "left", "right", "second", "prev", "next", "fine"];
+    var NAMES = { confirm: "Confirm", back: "Back", pause: "Pause", help: "Help", mute: "Mute", up: "Up", down: "Down", left: "Left", right: "Right", second: "Second action", prev: "Previous", next: "Next", fine: "Fine steps" };
+    $("acts").innerHTML = ACTS.map(function (a) { return "<span id='a-" + a + "'>" + NAMES[a] + "</span>"; }).join("");
+    var lastDevice = "", padSig = "";
+    var FAM = { xbox: "Xbox layout", playstation: "PlayStation layout", nintendo: "Nintendo layout", generic: "unknown layout (shown as Xbox)" };
+
+    function drawPads(list) {
+      var sig = list.map(function (p) { return p.index + p.id + p.buttons.length + p.axes.length; }).join("|");
+      if (sig === padSig) return;
+      padSig = sig;
+      if (!list.length) {
+        $("pads").innerHTML = "<div class='empty'>No controller yet. Connect one (USB or Bluetooth), then press a button on it.</div>";
+        return;
+      }
+      $("pads").innerHTML = list.map(function (p) {
+        var fam = ML.input.family(p);
+        var btns = p.buttons.map(function (_, i) {
+          return "<div class='b' id='p" + p.index + "b" + i + "'>" + (i < 16 ? ML.input.buttonName(fam, i) : "Extra") + "<small>button " + i + "</small></div>";
+        }).join("");
+        var sticks = "";
+        for (var s = 0; s + 1 < p.axes.length && s < 4; s += 2) {
+          sticks += "<div class='stick'><i id='p" + p.index + "s" + s + "'></i><b>" + (s === 0 ? "Left stick" : "Right stick") + "</b></div>";
+        }
+        var extra = p.axes.length > 4 ? "<span>Extra axes: <span id='p" + p.index + "x'></span></span>" : "";
+        return "<div class='ml-card pad'><h3>Controller " + (p.index + 1) + ": " + p.id.replace(/</g, "&lt;") + "</h3>" +
+          "<div class='meta'>" + FAM[fam] + " · " + (p.mapping === "standard" ? "standard button layout" : "<b>non-standard layout</b>: buttons may be in the wrong places") +
+          " · " + p.buttons.length + " buttons, " + p.axes.length + " axes" + (p.vibrationActuator ? " · can rumble" : "") + "</div>" +
+          "<div class='btns'>" + btns + "</div><div class='sticks'>" + sticks + extra + "</div></div>";
+      }).join("");
+    }
+
+    function frame() {
+      requestAnimationFrame(frame);
+      input.update();
+      var list = ML.input.pads();
+      drawPads(list);
+      list.forEach(function (p) {
+        p.buttons.forEach(function (b, i) {
+          var el = $("p" + p.index + "b" + i);
+          if (el) el.classList.toggle("on", b.pressed || b.value > 0.5);
+        });
+        for (var s = 0; s + 1 < p.axes.length && s < 4; s += 2) {
+          var dot = $("p" + p.index + "s" + s);
+          if (dot) { dot.style.left = 50 + p.axes[s] * 42 + "%"; dot.style.top = 50 + p.axes[s + 1] * 42 + "%"; }
+        }
+        var x = $("p" + p.index + "x");
+        if (x) x.textContent = p.axes.slice(4).map(function (v) { return v.toFixed(2); }).join(", ");
+      });
+      ACTS.forEach(function (a) { $("a-" + a).classList.toggle("on", input.down(a)); });
+      var mv = input.move(), am = input.aim();
+      $("mv").textContent = mv.x.toFixed(2) + ", " + mv.y.toFixed(2);
+      $("am").textContent = am.x.toFixed(2) + ", " + am.y.toFixed(2);
+      var dev = input.device();
+      $("st-count").textContent = "Controllers: " + list.length;
+      if (dev !== lastDevice) {
+        lastDevice = dev;
+        $("st-device").textContent = "Using: " + ({ pad: "controller", keyboard: "keyboard", touch: "touch", mouse: "mouse" }[dev] || dev);
+        drawTable();
+      }
+      if (list.length) $("st-family").textContent = "Controller type: " + FAM[input.family()];
+      if (ML.input.tvHint()) $("tv").hidden = false;
+    }
+    requestAnimationFrame(frame);
+  })();
+  </script>
+</body>
+</html>

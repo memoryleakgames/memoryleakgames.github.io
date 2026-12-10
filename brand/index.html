@@ -104,6 +104,13 @@
 &lt;link rel="apple-touch-icon" href="https://memoryleakgames.com/brand/icons/icon-180.png"&gt;</pre>
     <p>A game can use its own icon instead (Block Lobbers does). If it does, keep it pixel art with a 3 px black outline.</p>
 
+    <h2>Controls, controllers and TV</h2>
+    <p>Every game plays with keyboard, mouse or touch, and a controller. <code>input.js</code> handles the shared part: standard actions, controllers, moving between menu buttons with a D-pad, two-player joining, button names for each kind of controller, the shared settings (sound, text size including TV, motion, screen shake, swap confirm and back, rumble) and the How to play controls table. The usage notes are at the top of the file.</p>
+    <p><b>Copy it into the game</b> and load the copy; never load it from <code>/brand/</code> at run time, so a site change can't break a game. <code>python tools/check_copies.py</code> (in the site folder) lists games whose copy is out of date.</p>
+    <pre>&lt;script src="js/input.js"&gt;&lt;/script&gt;</pre>
+    <p>Standard actions: confirm is Enter, Space or the bottom button; back is Esc or the right button; pause is Esc, P or Start; move is the arrows, WASD, the left stick or the D-pad; help is H or ? or Select; mute is M. In TV text size, keep buttons and the HUD <code>var(--ml-safe)</code> from every edge and multiply UI font sizes by <code>var(--ml-text-scale)</code>.</p>
+    <p><a href="controllers.html">Controller test page</a>: shows each connected controller and the buttons it reports, and tries out menus, two-player joining, settings and the controls table. Use it on a TV's browser to see whether controllers reach web pages there.</p>
+
     <h2>Rules of thumb</h2>
     <ul class="rules">
       <li>Pixel art is drawn on a grid of about 32 px per sprite and scaled in whole steps, never smoothed.</li>

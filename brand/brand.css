@@ -37,6 +37,11 @@
 
   /* Type */
   --ml-font: "Rubik", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Controls and TV (input.js sets these from the player's settings) */
+  --ml-focus: 4px solid var(--ml-sky);  /* focus ring, seen from the sofa */
+  --ml-text-scale: 1;                    /* 1 normal, 1.25 large, 1.6 TV: multiply UI font sizes by it */
+  --ml-safe: 0px;                        /* 5vmin in TV mode: keep buttons and HUD this far from every edge */
 }
 
 /* Pixel art always scales in whole steps with no smoothing. */
@@ -54,7 +59,11 @@
 }
 .ml-btn:hover { filter: brightness(1.08); }
 .ml-btn:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--ml-outline); }
-.ml-btn:focus-visible { outline: 3px solid var(--ml-sky); outline-offset: 3px; }
+.ml-btn:focus-visible { outline: var(--ml-focus); outline-offset: 3px; }
+
+/* Focus is always visible after a keyboard or controller press (input.js adds html.ml-nav). */
+html.ml-nav :focus, :focus-visible { outline: var(--ml-focus); outline-offset: 3px; }
+html.ml-tv .ml-btn { min-height: 48px; }
 
 /* Card: white box, black outline, hard shadow. */
 .ml-card {
@@ -72,3 +81,4 @@
 @media (prefers-reduced-motion: reduce) {
   .ml-btn { transition: none; }
 }
+html.ml-reduce-motion .ml-btn { transition: none; }
