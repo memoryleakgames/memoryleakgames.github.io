@@ -1,0 +1,21 @@
+/* Tip jar pages (/tip/ and /tip/thanks/). Loaded after brand.css and styles.css. */
+[hidden] { display: none !important; }
+.tip-page { min-height: 100vh; background: var(--ml-slate-dark); }
+.tip-card {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(18px, 4vw, 36px); align-items: start;
+  width: min(720px, calc(100% - 32px)); margin: clamp(16px, 6vh, 64px) auto; padding: clamp(18px, 4vw, 36px);
+  background: var(--ml-paper);
+}
+.tip-card h1 { font-size: clamp(30px, 6vw, 44px); font-weight: 800; }
+.tip-card h2 { margin: 26px 0 10px; font-size: 20px; }
+.tip-card p { margin: 12px 0 18px; }
+.tip-card .note { margin: 12px 0 0; font-size: 15px; color: var(--ml-ink-soft); }
+.tip-card ul { margin: 0; padding-left: 1.2em; font-size: 16px; }
+.tip-card li + li { margin-top: 6px; }
+@media (max-width: 520px) { .tip-card { grid-template-columns: 1fr; } .jar { width: 72px; height: 66px; } }
+/* Phone sideways with Safari's bars showing: the button must fit in about 260px. */
+@media (max-height: 400px) {
+  .tip-card { margin-block: 10px; padding: 12px 18px; }
+  .tip-card h1 { font-size: 28px; }
+  .tip-card p { margin: 6px 0 10px; }
+}
