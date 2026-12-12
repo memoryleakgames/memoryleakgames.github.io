@@ -196,6 +196,7 @@ a:focus-visible { outline: 3px solid #000; outline-offset: 3px; }
   .hero-logo { top: 42px; width: 64px; }
 }
 @media (max-width: 600px) {
+  .foot span { flex-basis: 100%; }
   .top { flex-wrap: nowrap; gap: 8px; }
   .brand { font-size: 18px; }
   .brand small, .top nav .wide { display: none; }

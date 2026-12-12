@@ -5,7 +5,7 @@
  */
 (function () {
   "use strict";
-  var TIP_LINK = "";
+  var TIP_LINK = "https://buy.stripe.com/test_7sY8wQ3Dk6OP226bMYfrW00";
 
   var local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
   var valid = /^https:\/\/buy\.stripe\.com\/\w+$/.test(TIP_LINK);

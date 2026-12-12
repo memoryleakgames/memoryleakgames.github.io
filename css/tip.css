@@ -1,4 +1,4 @@
-/* Tip jar pages (/tip/ and /tip/thanks/). Loaded after brand.css and styles.css. */
+/* Tip jar and privacy pages (/tip/, /tip/thanks/, /privacy/). Loaded after brand.css and styles.css. */
 [hidden] { display: none !important; }
 .tip-page { min-height: 100vh; background: var(--ml-slate-dark); }
 .tip-card {
@@ -12,6 +12,9 @@
 .tip-card .note { margin: 12px 0 0; font-size: 15px; color: var(--ml-ink-soft); }
 .tip-card ul { margin: 0; padding-left: 1.2em; font-size: 16px; }
 .tip-card li + li { margin-top: 6px; }
+.privacy-card { grid-template-columns: 1fr; }
+.privacy-card p { margin: 0 0 10px; }
+.privacy-card h1 + p { margin-top: 12px; }
 @media (max-width: 520px) { .tip-card { grid-template-columns: 1fr; } .jar { width: 72px; height: 66px; } }
 /* Phone sideways with Safari's bars showing: the button must fit in about 260px. */
 @media (max-height: 400px) {
