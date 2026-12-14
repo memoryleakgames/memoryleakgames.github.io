@@ -1,6 +1,6 @@
 """List each game's copy of the shared helpers and whether it matches the master in site/brand/.
 
-Games copy brand/input.js and brand/save.js into their own folders (never loading them from /brand/ at
+Games copy brand/input.js, brand/save.js and brand/share.js into their own folders (never loading them from /brand/ at
 run time), so a copy can fall behind. Run from the site folder:
 
     python tools/check_copies.py
@@ -10,7 +10,7 @@ import re
 
 SITE = pathlib.Path(__file__).resolve().parent.parent
 STUDIO = SITE.parent
-HELPERS = ["input.js", "save.js"]
+HELPERS = ["input.js", "save.js", "share.js"]
 SKIP = {".git", "node_modules", "old", "prototype", "mockups"}
 
 
